@@ -60,7 +60,7 @@ d <- cc_match_ichthyo_by_name(
   version         = REL)
 
 REL
-#> [1] "v2026.11.25"
+#> [1] "v2026.11.26"
 dim(d)
 #> [1] 310  19
 ```
@@ -76,12 +76,12 @@ d |>
 #> # A tibble: 6 × 11
 #>   scientific_name life_stage bio_datetime        bio_lon bio_lat bio_value
 #>   <chr>           <chr>      <dttm>                <dbl>   <dbl>     <dbl>
-#> 1 Sardinops sagax larva      2017-04-12 07:32:00   -124.    33.4     10.2 
-#> 2 Sardinops sagax larva      2018-04-19 08:15:00   -124.    32.8     24.6 
-#> 3 Sardinops sagax larva      2017-04-07 12:48:00   -123.    31.7      5.02
-#> 4 Sardinops sagax larva      2018-04-15 04:33:00   -123.    31.7      4.91
-#> 5 Sardinops sagax larva      2018-04-08 03:38:00   -122.    30.5     42.2 
-#> 6 Sardinops sagax larva      2018-04-15 14:46:00   -124.    31.9     19.9 
+#> 1 Sardinops sagax larva      2014-02-04 20:19:00   -118.    33.9      3.96
+#> 2 Sardinops sagax larva      2014-02-04 21:18:00   -118.    33.9     12.8 
+#> 3 Sardinops sagax egg        2014-02-05 03:06:00   -119.    34.0     51.1 
+#> 4 Sardinops sagax larva      2014-02-05 03:06:00   -119.    34.0      7.3 
+#> 5 Sardinops sagax egg        2014-04-07 12:03:00   -118.    33.2     10.6 
+#> 6 Sardinops sagax larva      2014-04-07 22:55:00   -118.    33.5      4.3 
 #> # ℹ 5 more variables: env_value <dbl>, env_depth_m <dbl>, n_env <dbl>,
 #> #   dist_km <dbl>, time_diff_hr <dbl>
 ```
@@ -297,18 +297,18 @@ meta <- attr(d, "query_meta")
 str(meta)
 #> List of 6
 #>  $ package_version: chr "1.35.0"
-#>  $ release_version: chr "v2026.11.25"
+#>  $ release_version: chr "v2026.11.26"
 #>  $ params         :List of 3
 #>   ..$ max_dist_km: num 5
 #>   ..$ max_time_hr: num 72
 #>   ..$ join_method: chr "nearest_time"
-#>  $ source_urls    : chr [1:99] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/baf75fd0f1b178ae3c9b7e26/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/9fb9fe32d5027979c"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/f913592b191b"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity/f11c75c0c08d7388d"| __truncated__ ...
-#>  $ generated_at   : chr "2026-11-25 15:43:18 UTC"
+#>  $ source_urls    : chr [1:99] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/479f67a427705ecacb5fa6fd/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/a48001724eed84f6e"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/86f4f4dc6d85"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity/b8db55fb69d03f3ae"| __truncated__ ...
+#>  $ generated_at   : chr "2026-11-26 12:29:30 UTC"
 #>  $ n_rows         : int 310
 ```
 
 `meta$release_version` pins which release the result came from
-(v2026.11.25 here). `meta$source_urls` is the full list of public GCS
+(v2026.11.26 here). `meta$source_urls` is the full list of public GCS
 parquet files the query reads. And `attr(d, "sql")` is the literal query
 — no `dplyr` translation, no hidden state, ~90 lines of plain DuckDB
 SQL:
