@@ -60,7 +60,7 @@ d <- cc_match_ichthyo_by_name(
   version         = REL)
 
 REL
-#> [1] "v2026.12.08"
+#> [1] "v2026.12.09"
 dim(d)
 #> [1] 310  19
 ```
@@ -129,11 +129,11 @@ bind_rows(
 #> # A tibble: 2 × 4
 #>   env_depths             n_obs mean_depth_m mean_temp_C
 #>   <chr>                  <int>        <dbl>       <dbl>
-#> 1 0 to 10 m                310          4.9        16.6
-#> 2 all depths (no bounds)   310         90          13.5
+#> 1 0 to 10 m                310          5.7        16.6
+#> 2 all depths (no bounds)   310         88.7        13.4
 ```
 
-For these observations the top 10 m is 3.1 °C warmer on average than the
+For these observations the top 10 m is 3.2 °C warmer on average than the
 whole cast. Neither value is wrong: the right layer depends on the
 question, so choose the bounds deliberately and report them with your
 results. The rest of this article keeps the unbounded match `d`, so the
@@ -236,12 +236,12 @@ knitr::kable(yearly,
 
 | year | n_obs | n_egg | n_larva | mean_temp_C | range_temp_C | median_tally |
 |-----:|------:|------:|--------:|------------:|:-------------|-------------:|
-| 2014 |    81 |    27 |      54 |       15.09 | 10.3 – 20.7  |          8.1 |
-| 2015 |    73 |    21 |      52 |       14.72 | 10.0 – 20.9  |         10.6 |
-| 2016 |    28 |     6 |      22 |       13.42 | 8.7 – 20.4   |         10.6 |
-| 2017 |    48 |    15 |      33 |       12.32 | 9.3 – 19.1   |         12.9 |
-| 2018 |    51 |    17 |      34 |       11.29 | 9.5 – 14.9   |         26.2 |
-| 2019 |    29 |    10 |      19 |       11.94 | 10.0 – 17.8  |         17.8 |
+| 2014 |    81 |    27 |      54 |       14.88 | 10.4 – 20.5  |          8.1 |
+| 2015 |    73 |    21 |      52 |       14.61 | 10.3 – 20.8  |         10.6 |
+| 2016 |    28 |     6 |      22 |       13.45 | 8.9 – 20.0   |         10.6 |
+| 2017 |    48 |    15 |      33 |       12.24 | 9.5 – 18.7   |         12.9 |
+| 2018 |    51 |    17 |      34 |       11.32 | 9.7 – 14.7   |         26.2 |
+| 2019 |    29 |    10 |      19 |       11.85 | 10.0 – 17.3  |         17.8 |
 
 Annual summary of matched sardine ichthyoplankton + temperature.
 {.table}
@@ -297,18 +297,18 @@ meta <- attr(d, "query_meta")
 str(meta)
 #> List of 6
 #>  $ package_version: chr "1.35.0"
-#>  $ release_version: chr "v2026.12.08"
+#>  $ release_version: chr "v2026.12.09"
 #>  $ params         :List of 3
 #>   ..$ max_dist_km: num 5
 #>   ..$ max_time_hr: num 72
 #>   ..$ join_method: chr "nearest_time"
-#>  $ source_urls    : chr [1:99] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/f4deaec613743894132d2af2/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/a48001724eed84f6e"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/86f4f4dc6d85"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity/b8db55fb69d03f3ae"| __truncated__ ...
-#>  $ generated_at   : chr "2026-12-08 17:36:27 UTC"
+#>  $ source_urls    : chr [1:99] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/f4deaec613743894132d2af2/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/c8abd34b9d7787d7e"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/a1122f3c5e80"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity/b8db55fb69d03f3ae"| __truncated__ ...
+#>  $ generated_at   : chr "2026-12-10 00:52:28 UTC"
 #>  $ n_rows         : int 310
 ```
 
 `meta$release_version` pins which release the result came from
-(v2026.12.08 here). `meta$source_urls` is the full list of public GCS
+(v2026.12.09 here). `meta$source_urls` is the full list of public GCS
 parquet files the query reads. And `attr(d, "sql")` is the literal query
 — no `dplyr` translation, no hidden state, ~90 lines of plain DuckDB
 SQL:

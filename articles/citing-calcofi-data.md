@@ -25,7 +25,7 @@ library(calcofi4r)
 
 REL <- cc_latest_version()
 cc_cite(version = REL)
-#>  [1] "CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.08 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.08\nPage: https://calcofi.io/datasets/release/"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+#>  [1] "CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.09\nPage: https://calcofi.io/datasets/release/"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
 #>  [2] "Patin N, ODonnell G (2026). CalCOFI October 2022 Vertebrate eDNA. Version 1.0. Occurrence dataset. https://ipt-obis.gbif.us/resource?r=calcofi_october2022_edna&v=1.0 https://doi.org/10.15468/n52j6r\n\nLicense: CC-BY-4.0\nDOI: https://doi.org/10.15468/n52j6r\nAcknowledgement: This work was made possible by the Office of Naval Research Multidisciplinary University Research Initiative (MURI) funding for MMARINeDNA (award no.: N00014-22-1-2719) with additional support from the National Science Foundation (award no.: OCE-2224726). It includes data generated at the UC San Diego IGM Genomics Center utilizing an Illumina NovaSeq 6000 that was purchased with funding from a National Institutes of Health SIG grant (no.: S10 OD026929). We thank the captain and crew of the NOAA Ship Reuben Lasker, Rachel Pound from CalCOFI and Harrison Huang and Dylan Inskeep from the California Department of Fish and Wildlife for their assistance with sample collection.\n\nPage: https://calcofi.io/datasets/calcofi_2022-edna/"                                                                
 #>  [3] "Scripps Institution of Oceanography, UC San Diego, 2026. CalCOFI Hydrographic CTD Bottle Data. https://calcofi.org/data/oceanographic-data/bottle-database/\nLicense: CC-BY-4.0\nPage: https://calcofi.io/datasets/calcofi_bottle/"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
 #>  [4] "CalCOFI. (2026). CalCOFI Bottle Derived Hydrographic Products (from the CalCOFI Bottle Database 194903-202105). CalCOFI.io. https://calcofi.io/workflows/ingest_calcofi_bottle-derived.html\nLicense: CC-BY-4.0\nPage: https://calcofi.io/datasets/calcofi_bottle-derived/"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
@@ -51,7 +51,7 @@ cc_cite(version = REL)
 ```
 
 The **first** entry is always the release itself — *CalCOFI Integrated
-Database, release v2026.12.08* — cited under the concept DOI once Zenodo
+Database, release v2026.12.09* — cited under the concept DOI once Zenodo
 has minted one for the tag, or a stable `db-schema` URL until then.
 Every entry after it is one dataset, in alphabetical `dataset_key` order
 by default.
@@ -64,7 +64,7 @@ never whichever ones you remember typing.
 ``` r
 
 cc_cite(c("calcofi_bottle", "calcofi_ctd-cast"), version = REL)
-#> [1] "CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.08 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.08\nPage: https://calcofi.io/datasets/release/"
+#> [1] "CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.09\nPage: https://calcofi.io/datasets/release/"
 #> [2] "Scripps Institution of Oceanography, UC San Diego, 2026. CalCOFI Hydrographic CTD Bottle Data. https://calcofi.org/data/oceanographic-data/bottle-database/\nLicense: CC-BY-4.0\nPage: https://calcofi.io/datasets/calcofi_bottle/"                                       
 #> [3] "Scripps Institution of Oceanography, UC San Diego, 2026. CalCOFI Hydrographic CTD Cast Profile Data. https://calcofi.org/data/oceanographic-data/ctd-cast-files/\nLicense: CC-BY-4.0\nPage: https://calcofi.io/datasets/calcofi_ctd-cast/"                                
 #> attr(,"source")
@@ -91,7 +91,7 @@ d <- cc_read_obs(
   head(500)
 
 cc_cite(d, version = REL)
-#> [1] "CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.08 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.08\nPage: https://calcofi.io/datasets/release/"
+#> [1] "CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.09\nPage: https://calcofi.io/datasets/release/"
 #> [2] "Scripps Institution of Oceanography, UC San Diego, 2026. CalCOFI Hydrographic CTD Bottle Data. https://calcofi.org/data/oceanographic-data/bottle-database/\nLicense: CC-BY-4.0\nPage: https://calcofi.io/datasets/calcofi_bottle/"                                       
 #> attr(,"source")
 #> [1] "release"
@@ -120,11 +120,11 @@ Pandoc citations and most reference managers import directly.
 cat(cc_cite("calcofi_dic", version = REL, format = "bibtex"))
 ```
 
-@misc{calcofi_release_v2026_12_08, title = {CalCOFI Integrated Database,
-release v2026.12.08}, author = {CalCOFI}, year = {2026}, publisher =
+@misc{calcofi_release_v2026_12_09, title = {CalCOFI Integrated Database,
+release v2026.12.09}, author = {CalCOFI}, year = {2026}, publisher =
 {Scripps Institution of Oceanography, NOAA Fisheries, and California
 Department of Fish and Wildlife}, url =
-{<https://calcofi.io/db-schema/?v=v2026.12.08>} }
+{<https://calcofi.io/db-schema/?v=v2026.12.09>} }
 
 @misc{calcofi_dic, title = {CalCOFI DIC}, howpublished = {Keeling, C.D.;
 Lueker, T.J.; Emanuele, G.; Dickson, A.G.; Martz, T.R.; Wolfe, W.H.;
@@ -139,9 +139,9 @@ alkalinity, water temperature and salinity measurements for CalCOFI
 
 str(cc_cite("calcofi_dic", version = REL, format = "csl")[[1]])
 #> List of 7
-#>  $ id       : chr "calcofi_release_v2026_12_08"
+#>  $ id       : chr "calcofi_release_v2026_12_09"
 #>  $ type     : chr "dataset"
-#>  $ title    : chr "CalCOFI Integrated Database, release v2026.12.08"
+#>  $ title    : chr "CalCOFI Integrated Database, release v2026.12.09"
 #>  $ author   :List of 1
 #>   ..$ :List of 1
 #>   .. ..$ literal: chr "CalCOFI"
@@ -150,7 +150,7 @@ str(cc_cite("calcofi_dic", version = REL, format = "csl")[[1]])
 #>   .. ..$ :List of 1
 #>   .. .. ..$ : int 2026
 #>  $ publisher: chr "Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife"
-#>  $ URL      : chr "https://calcofi.io/db-schema/?v=v2026.12.08"
+#>  $ URL      : chr "https://calcofi.io/db-schema/?v=v2026.12.09"
 ```
 
 `format = "bibtex"` builds every entry **offline**, from the fields
