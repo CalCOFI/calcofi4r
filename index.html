@@ -118,7 +118,7 @@
 </h1>
 </div>
 <p>R package for accessing and visualizing CalCOFI data: the public, versioned database releases (DuckDB over Parquet on Google Cloud Storage, no account needed) and the CTD team’s PostgreSQL working database (account required). The Python sibling is <a href="https://calcofi.io/calcofi4py/" class="external-link">calcofi4py</a> — same verbs, same defaults.</p>
-<p><strong>These examples are tests.</strong> <code>tests/testthat/test-readme.R</code> knits this file against the promoted release, and the CalCOFI database release pipeline (<a href="https://github.com/CalCOFI/workflows/blob/main/test_release.qmd" class="external-link"><code>test_release.qmd</code></a>) knits it against every new release <em>before</em> promoting it — so a column the release renames fails the release, not you. The outputs below are from the release named in <a href="#versions">Versions</a>, with calcofi4r 1.24.0.</p>
+<p><strong>These examples are tests.</strong> <code>tests/testthat/test-readme.R</code> knits this file against the promoted release, and the CalCOFI database release pipeline (<a href="https://github.com/CalCOFI/workflows/blob/main/test_release.qmd" class="external-link"><code>test_release.qmd</code></a>) knits it against every new release <em>before</em> promoting it — so a column the release renames fails the release, not you. The outputs below are from the release named in <a href="#versions">Versions</a>, with calcofi4r 1.35.0.</p>
 <div class="section level2">
 <h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
 </h2>
@@ -147,10 +147,12 @@
 <span><span class="va">con</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_get_db.html">cc_get_db</a></span><span class="op">(</span><span class="op">)</span>                       <span class="co"># latest release, every table as a view</span></span>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbListTables.html" class="external-link">dbListTables</a></span><span class="op">(</span><span class="va">con</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "climatology"        "cruise"             "dataset"            "dataset_taxon"     </span></span>
-<span><span class="co">#&gt;  [5] "grid"               "lookup"             "measurement_type"   "obs"               </span></span>
-<span><span class="co">#&gt;  [9] "obs_attribute"      "obs_bio"            "obs_env"            "region"            </span></span>
-<span><span class="co">#&gt; [13] "sample"             "sample_measurement" "sample_spatial"     "ship"              </span></span>
-<span><span class="co">#&gt; [17] "spatial"            "spatial_attribute"  "taxon"              "taxon_group"</span></span>
+<span><span class="co">#&gt;  [5] "fish"               "grid"               "grid_crosswalk"     "ichthyo_net"       </span></span>
+<span><span class="co">#&gt;  [9] "isopycnal"          "lookup"             "measurement_type"   "obs"               </span></span>
+<span><span class="co">#&gt; [13] "obs_attribute"      "obs_bio"            "obs_bottle_full"    "obs_env"           </span></span>
+<span><span class="co">#&gt; [17] "region"             "sample"             "sample_measurement" "sample_spatial"    </span></span>
+<span><span class="co">#&gt; [21] "ship"               "spatial"            "spatial_attribute"  "taxon"             </span></span>
+<span><span class="co">#&gt; [25] "taxon_group"</span></span>
 <span></span>
 <span><span class="co"># CTD casts per year: sample is one row per sampling event; datetime is UTC</span></span>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html" class="external-link">dbGetQuery</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"</span></span>
@@ -158,22 +160,24 @@
 <span><span class="st">  FROM sample s WHERE s.dataset_key = 'calcofi_ctd-cast'</span></span>
 <span><span class="st">  GROUP BY 1 ORDER BY 1 DESC LIMIT 5"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         year casts</span></span>
-<span><span class="co">#&gt; 1 2026-01-01   534</span></span>
-<span><span class="co">#&gt; 2 2025-01-01   638</span></span>
+<span><span class="co">#&gt; 1 2026-01-01   704</span></span>
+<span><span class="co">#&gt; 2 2025-01-01   664</span></span>
 <span><span class="co">#&gt; 3 2024-01-01   539</span></span>
 <span><span class="co">#&gt; 4 2023-01-01   646</span></span>
-<span><span class="co">#&gt; 5 2022-01-01   454</span></span>
+<span><span class="co">#&gt; 5 2022-01-01   458</span></span>
 <span></span>
 <span><span class="co"># one-shot, without keeping a connection</span></span>
 <span><span class="fu"><a href="reference/cc_query.html">cc_query</a></span><span class="op">(</span><span class="st">"SELECT dataset_key, count(*) AS n FROM obs_env GROUP BY 1 ORDER BY 2 DESC"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 5 × 2</span></span>
-<span><span class="co">#&gt;   dataset_key                           n</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                             &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 calcofi_ctd-cast               13295014</span></span>
-<span><span class="co">#&gt; 2 calcofi_bottle                 11135600</span></span>
-<span><span class="co">#&gt; 3 calcofi_mets                     511459</span></span>
-<span><span class="co">#&gt; 4 cce-lter_picoplankton-bacteria    60802</span></span>
-<span><span class="co">#&gt; 5 calcofi_dic                        3708</span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 2</span></span>
+<span><span class="co">#&gt;   dataset_key                   n</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 calcofi_ctd-cast       19064356</span></span>
+<span><span class="co">#&gt; 2 calcofi_bottle          6886965</span></span>
+<span><span class="co">#&gt; 3 calcofi_ctd-derived     2026530</span></span>
+<span><span class="co">#&gt; 4 calcofi_bottle-derived  1051544</span></span>
+<span><span class="co">#&gt; 5 calcofi_mets             511943</span></span>
+<span><span class="co">#&gt; 6 calcofi_dic               16389</span></span>
+<span><span class="co">#&gt; 7 cce-lter_iron               170</span></span>
 <span></span>
 <span><span class="co"># lazy dbplyr over a view</span></span>
 <span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/tbl.html" class="external-link">tbl</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"taxon"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -188,7 +192,7 @@
 <p>Every dataset projects into one small <strong>core</strong> family — <code>sample</code> (the event: cast, tow, net, bottle) and the observation pair <code>obs_bio</code> / <code>obs_env</code> (one scalar per row; <code>obs</code> is a view over both) — so a query written against ichthyoplankton works unchanged against CTD, zooplankton or seabirds. To see what’s in each table first: the <a href="https://calcofi.io/db-schema/" class="external-link">Schema explorer</a>, or from R:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/cc_describe_table.html">cc_describe_table</a></span><span class="op">(</span><span class="st">"sample"</span>, con <span class="op">=</span> <span class="va">con</span><span class="op">)</span>   <span class="co"># columns, units, descriptions from metadata.json</span></span>
-<span><span class="co">#&gt; # A tibble: 21 × 6</span></span>
+<span><span class="co">#&gt; # A tibble: 22 × 6</span></span>
 <span><span class="co">#&gt;    column_name       data_type is_nullable name_long           units           description_md       </span></span>
 <span><span class="co">#&gt;    &lt;chr&gt;             &lt;chr&gt;     &lt;chr&gt;       &lt;chr&gt;               &lt;chr&gt;           &lt;chr&gt;                </span></span>
 <span><span class="co">#&gt;  1 sample_key        VARCHAR   YES         Sample Key          &lt;NA&gt;            Globally unique even…</span></span>
@@ -201,19 +205,19 @@
 <span><span class="co">#&gt;  8 cruise_key        VARCHAR   YES         Cruise Key          &lt;NA&gt;            CalCOFI cruise natur…</span></span>
 <span><span class="co">#&gt;  9 order_occ         INTEGER   YES         Order of Occupation &lt;NA&gt;            Order in which the s…</span></span>
 <span><span class="co">#&gt; 10 latitude          DOUBLE    YES         Latitude            decimal degrees Event latitude (WGS8…</span></span>
-<span><span class="co">#&gt; # ℹ 11 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 12 more rows</span></span>
 <span><span class="fu"><a href="reference/cc_list_measurement_types.html">cc_list_measurement_types</a></span><span class="op">(</span>con <span class="op">=</span> <span class="va">con</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 8 × 3</span></span>
-<span><span class="co">#&gt;   measurement_type description                                                                 units</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;            &lt;chr&gt;                                                                       &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 abundance        Specimen count per net tow (headline occurrence; standardize via std_haul_… count</span></span>
-<span><span class="co">#&gt; 2 air_temp_c       Air temperature                                                             deg_C</span></span>
-<span><span class="co">#&gt; 3 alkalinity       Total alkalinity                                                            umol…</span></span>
-<span><span class="co">#&gt; 4 alkalinity_rep1  Total alkalinity replicate 1                                                umol…</span></span>
-<span><span class="co">#&gt; 5 alkalinity_rep2  Total alkalinity replicate 2                                                umol…</span></span>
-<span><span class="co">#&gt; 6 ammonia          Ammonia concentration (QC'd)                                                umol…</span></span>
-<span><span class="co">#&gt; 7 anchovy_eggs     Northern anchovy egg count                                                  count</span></span>
-<span><span class="co">#&gt; 8 atm_pressure_mb  Atmospheric pressure (ship level)                                           mb</span></span></code></pre></div>
+<span><span class="co">#&gt;   measurement_type  description                                                                units</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;             &lt;chr&gt;                                                                      &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 abundance         Number of specimens counted in one net tow. Multiply by the standard haul… count</span></span>
+<span><span class="co">#&gt; 2 acoustic_presence Presence (1) or absence (0) of the taxon's calls in one hour of sonobuoy … dime…</span></span>
+<span><span class="co">#&gt; 3 air_temp_c        Air temperature                                                            deg_C</span></span>
+<span><span class="co">#&gt; 4 alkalinity        Total alkalinity                                                           umol…</span></span>
+<span><span class="co">#&gt; 5 alkalinity_rep1   Total alkalinity replicate 1                                               umol…</span></span>
+<span><span class="co">#&gt; 6 alkalinity_rep2   Total alkalinity replicate 2                                               umol…</span></span>
+<span><span class="co">#&gt; 7 ammonia           Ammonium concentration (QC'd; the source column is named NH3)              umol…</span></span>
+<span><span class="co">#&gt; 8 anchovy_eggs      Northern anchovy egg count                                                 count</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="read-with-convenience-functions">Read with convenience functions<a class="anchor" aria-label="anchor" href="#read-with-convenience-functions"></a>
 </h3>
@@ -235,8 +239,8 @@
 <span><span class="co">#&gt; # A tibble: 2 × 3</span></span>
 <span><span class="co">#&gt;   life_stage measurement_type     n</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;            &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 egg        abundance        15551</span></span>
-<span><span class="co">#&gt; 2 larva      abundance        26493</span></span>
+<span><span class="co">#&gt; 1 egg        abundance        15305</span></span>
+<span><span class="co">#&gt; 2 larva      abundance        26474</span></span>
 <span></span>
 <span><span class="co"># sampling events, filtered by core columns</span></span>
 <span><span class="fu"><a href="reference/cc_read_sample.html">cc_read_sample</a></span><span class="op">(</span>datasets <span class="op">=</span> <span class="st">"calcofi_bottle"</span>, sample_types <span class="op">=</span> <span class="st">"cast"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -252,7 +256,7 @@
 <div class="section level3">
 <h3 id="quality-flags">Quality flags<a class="anchor" aria-label="anchor" href="#quality-flags"></a>
 </h3>
-<p><code>measurement_qual</code> is each dataset’s <em>own</em> code set (bottle/CTD <code>8</code> = suspect, <code>9</code> = missing/bad; DIC WOCE 3/4/9). A flagged value is still a row — filter it:</p>
+<p><code>measurement_qual</code> is each dataset’s <em>own</em> code set (bottle/CTD <code>8</code> = suspect, <code>9</code> = missing/bad; DIC WOCE 3/4/9). A flagged value is still a row — filter it. CTD code <code>4</code> (a negative corrected chlorophyll or nitrate set to 0 by the provider) is a real value and kept:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/cc_qual_ok_sql.html">cc_qual_ok_sql</a></span><span class="op">(</span><span class="st">"o"</span><span class="op">)</span>                      <span class="co"># the predicate, for obs / obs_env / sample_measurement</span></span>
 <span><span class="co">#&gt; [1] "COALESCE(NOT ((o.dataset_key = 'calcofi_bottle' AND regexp_replace(o.measurement_qual, '\\.0+$', '') IN ('8', '9')) OR (o.dataset_key = 'calcofi_ctd-cast' AND regexp_replace(o.measurement_qual, '\\.0+$', '') IN ('8', '9')) OR (o.dataset_key = 'calcofi_dic' AND regexp_replace(o.measurement_qual, '\\.0+$', '') IN ('3', '4', '9'))), TRUE)"</span></span>
@@ -263,13 +267,51 @@
 <span><span class="st">  WHERE o.dataset_key = 'calcofi_bottle' AND o.measurement_type = 'oxygen_ml_l'</span></span>
 <span><span class="st">    AND {cc_qual_ok_sql('o')}"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     n_ok</span></span>
-<span><span class="co">#&gt; 1 724175</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 425628</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="every-bottle-record-with-its-record-indicator">Every bottle record, with its record indicator<a class="anchor" aria-label="anchor" href="#every-bottle-record-with-its-record-indicator"></a>
+</h3>
+<p><code>obs</code> holds the bottle file’s observations: <code>RecInd</code> <code>3</code> (an observed bottle) and <code>5</code> (the CTD’s value in place of the bottle’s). The file also carries values interpolated to standard depths (<code>7</code>), extra bottles at a duplicate depth (<code>6</code>) and values not to be used (<code>4</code>); none of those feeds <code>obs</code>, the climatology or anything else derived. Every record is in the supplemental <code>obs_bottle_full</code>, same columns as <code>obs</code> plus <code>rec_ind</code>, so you can choose:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">con</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_get_db.html">cc_get_db</a></span><span class="op">(</span>tables <span class="op">=</span> <span class="st">"obs_bottle_full"</span><span class="op">)</span>   <span class="co"># a supplemental table opens when named</span></span>
+<span></span>
+<span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html" class="external-link">dbGetQuery</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"</span></span>
+<span><span class="st">  SELECT rec_ind, count(*) AS n_temperatures</span></span>
+<span><span class="st">  FROM obs_bottle_full</span></span>
+<span><span class="st">  WHERE measurement_type = 'temperature'</span></span>
+<span><span class="st">  GROUP BY 1 ORDER BY 1"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   rec_ind n_temperatures</span></span>
+<span><span class="co">#&gt; 1       3         468559</span></span>
+<span><span class="co">#&gt; 2       4              2</span></span>
+<span><span class="co">#&gt; 3       5          80822</span></span>
+<span><span class="co">#&gt; 4       6           4202</span></span>
+<span><span class="co">#&gt; 5       7         330798</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="anomalies-of-the-derived-ctd-products">Anomalies of the derived CTD products<a class="anchor" aria-label="anchor" href="#anomalies-of-the-derived-ctd-products"></a>
+</h3>
+<p>A cast’s mixed-layer depth, chlorophyll-maximum depth and integrated chlorophyll are one value per cast. <code><a href="reference/cc_cast_anomaly.html">cc_cast_anomaly()</a></code> sets each beside the 1993–2013 baseline for its station and its cruise’s month (its median cast month, <code>cruise.month_median</code>), or its season with <code>season = TRUE</code> (DJF, MAM, JJA, SON; December with the following winter):</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mld</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_cast_anomaly.html">cc_cast_anomaly</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"mld_sigma_theta_002"</span>, cruise_key <span class="op">=</span> <span class="st">"2026-07-3322"</span><span class="op">)</span></span>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">mld</span>, has_baseline <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">anomaly</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span><span class="co">#&gt;   has_baseline     n</span></span>
+<span><span class="co">#&gt;   &lt;lgl&gt;        &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 FALSE            3</span></span>
+<span><span class="co">#&gt; 2 TRUE            69</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">mld</span><span class="op">$</span><span class="va">anomaly</span><span class="op">)</span>                     <span class="co"># m; positive = a deeper mixed layer than normal</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs </span></span>
+<span><span class="co">#&gt; -5.2170 -0.3148  2.7323  5.5455 10.2294 31.8923       3</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="reference/cc_cast_anomaly.html">cc_cast_anomaly</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"mld_sigma_theta_002"</span>, cruise_key <span class="op">=</span> <span class="st">"2026-07-3322"</span>, season <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">anomaly</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs </span></span>
+<span><span class="co">#&gt; -7.5833 -0.2917  1.7419  5.2155 10.1451 30.0461       1</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="match-biology-to-environment">Match biology to environment<a class="anchor" aria-label="anchor" href="#match-biology-to-environment"></a>
 </h3>
 <p>The question CalCOFI exists to answer: what water were the larvae in? One call joins ichthyoplankton tows to the nearest CTD-bottle measurement, and <code>return_sql = TRUE</code> hands back the exact query so anyone can re-run it in DuckDB (R, Python, the CLI):</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_match_ichthyo_by_name.html">cc_match_ichthyo_by_name</a></span><span class="op">(</span></span>
 <span>  scientific_name <span class="op">=</span> <span class="st">"Sardinops sagax"</span>,</span>
 <span>  env_var         <span class="op">=</span> <span class="st">"temperature"</span>,</span>
@@ -282,57 +324,61 @@
 <span><span class="co">#&gt; # A tibble: 3 × 7</span></span>
 <span><span class="co">#&gt;   bio_datetime        bio_lat bio_lon bio_value env_value dist_km time_diff_hr</span></span>
 <span><span class="co">#&gt;   &lt;dttm&gt;                &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;        &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 2018-04-19 08:15:00    32.8   -124.     24.6       11.1   0.431        1.37 </span></span>
-<span><span class="co">#&gt; 2 2018-04-15 04:33:00    31.7   -123.      4.91      11.4   0.737        0.909</span></span>
-<span><span class="co">#&gt; 3 2018-04-08 03:38:00    30.5   -122.     42.2       11.5   0.240        0.858</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2018-02-03 10:43:00    32.1   -121.      14.3      12.1   0.502         1.51</span></span>
+<span><span class="co">#&gt; 2 2018-02-03 10:43:00    32.1   -121.      33.5      12.1   0.502         1.51</span></span>
+<span><span class="co">#&gt; 3 2018-02-03 16:10:00    31.8   -121.      44        11.7   0.182         1.47</span></span></code></pre></div>
 <p>See the <a href="https://calcofi.io/calcofi4r/articles/bio-env-matching.html">bio–env matching article</a> for the column contract and <code><a href="reference/cc_match_bio_env.html">cc_match_bio_env()</a></code> for your own subqueries.</p>
 </div>
 <div class="section level3">
 <h3 id="versions">Versions<a class="anchor" aria-label="anchor" href="#versions"></a>
 </h3>
 <p>Releases are immutable, so pin one for a reproducible analysis:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/cc_list_versions.html">cc_list_versions</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">version</span>, <span class="va">release_date</span>, <span class="va">tables</span>, <span class="va">total_rows</span>, <span class="va">doi</span>, <span class="va">is_latest</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
 <span><span class="co">#&gt;   version     release_date tables total_rows doi                     is_latest</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;         &lt;int&gt;      &lt;int&gt; &lt;chr&gt;                   &lt;lgl&gt;    </span></span>
-<span><span class="co">#&gt; 1 v2026.09.06 2026-09-06       23  348657010 10.5281/zenodo.22514953 TRUE     </span></span>
-<span><span class="co">#&gt; 2 v2026.09.04 2026-09-04       23  348657010 10.5281/zenodo.22310858 FALSE    </span></span>
-<span><span class="co">#&gt; 3 v2026.08.25 2026-08-25       18  320260205 &lt;NA&gt;                    FALSE</span></span>
+<span><span class="co">#&gt; 1 v2026.12.09 2026-12-09       28  387683172 &lt;NA&gt;                    TRUE     </span></span>
+<span><span class="co">#&gt; 2 v2026.12.08 2026-12-08       27  386340965 10.5281/zenodo.24983041 FALSE    </span></span>
+<span><span class="co">#&gt; 3 v2026.11.26 2026-11-26       27  386215174 10.5281/zenodo.24562907 FALSE</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/cc_latest_version.html">cc_latest_version</a></span><span class="op">(</span><span class="op">)</span>                      <span class="co"># what "latest" resolves to right now — record it</span></span>
-<span><span class="co">#&gt; [1] "v2026.09.06"</span></span>
+<span><span class="co">#&gt; [1] "v2026.12.09"</span></span>
 <span><span class="va">con_pinned</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_get_db.html">cc_get_db</a></span><span class="op">(</span>version <span class="op">=</span> <span class="st">"v2026.08.25"</span><span class="op">)</span>   <span class="co"># a consolidated release stays readable</span></span>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html" class="external-link">dbGetQuery</a></span><span class="op">(</span><span class="va">con_pinned</span>, <span class="st">"SELECT count(*) AS n FROM cruise"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     n</span></span>
 <span><span class="co">#&gt; 1 691</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/cc_db_info.html">cc_db_info</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">version</span>                     <span class="co"># catalog.json for a version</span></span>
-<span><span class="co">#&gt; [1] "v2026.09.06"</span></span>
+<span><span class="co">#&gt; [1] "v2026.12.09"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substr.html" class="external-link">substr</a></span><span class="op">(</span><span class="fu"><a href="reference/cc_release_notes.html">cc_release_notes</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">400</span><span class="op">)</span><span class="op">)</span>  <span class="co"># its RELEASE_NOTES.md</span></span>
-<span><span class="co">#&gt; # CalCOFI integrated database release v2026.09.06</span></span>
+<span><span class="co">#&gt; # CalCOFI integrated database release v2026.12.09</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; **Release date:** 2026-09-06 · **promoted** (`latest.txt`)</span></span>
+<span><span class="co">#&gt; **Release date:** 2026-12-09 · **promoted** (`latest.txt`)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ## The dataset catalog record says what a page needs to say (schema 1.1)</span></span>
+<span><span class="co">#&gt; ## Bottle values: only observations feed anything derived, and every record is back with its record indicator</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; `datasets.json` grew five fields, all additive, all read from a registry the team already edits</span></span>
-<span><span class="co">#&gt; (calcofi4db 4.5.0; UI plan 2026-09-05 § D-9). Each of them retires a hand-typed map in</span></span>
-<span><span class="co">#&gt; calcofi.io's own generator — a f</span></span></code></pre></div>
+<span><span class="co">#&gt; The bottle database mixes observations with records that are not observations, and its record</span></span>
+<span><span class="co">#&gt; indicator (RecInd) is the only thing that tells them apart. The release carried RecI</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="cite">Cite<a class="anchor" aria-label="anchor" href="#cite"></a>
 </h3>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cites</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_cite.html">cc_cite</a></span><span class="op">(</span><span class="op">)</span>                       <span class="co"># the release, then every dataset it carries</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">cites</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 17</span></span>
+<span><span class="co">#&gt; [1] 21</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">cites</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, sep <span class="op">=</span> <span class="st">"\n\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; CalCOFI (2026). CalCOFI Integrated Database, release v2026.09.06 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://doi.org/10.5281/zenodo.22514953</span></span>
+<span><span class="co">#&gt; CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.09</span></span>
 <span><span class="co">#&gt; Page: https://calcofi.io/datasets/release/</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; CalCOFI. (2023). CalCOFI Bottle Database 194903-202105. CalCOFI.org.</span></span>
-<span><span class="co">#&gt; Page: https://calcofi.io/datasets/calcofi_bottle/</span></span></code></pre></div>
+<span><span class="co">#&gt; Patin N, ODonnell G (2026). CalCOFI October 2022 Vertebrate eDNA. Version 1.0. Occurrence dataset. https://ipt-obis.gbif.us/resource?r=calcofi_october2022_edna&amp;v=1.0 https://doi.org/10.15468/n52j6r</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; License: CC-BY-4.0</span></span>
+<span><span class="co">#&gt; DOI: https://doi.org/10.15468/n52j6r</span></span>
+<span><span class="co">#&gt; Acknowledgement: This work was made possible by the Office of Naval Research Multidisciplinary University Research Initiative (MURI) funding for MMARINeDNA (award no.: N00014-22-1-2719) with additional support from the National Science Foundation (award no.: OCE-2224726). It includes data generated at the UC San Diego IGM Genomics Center utilizing an Illumina NovaSeq 6000 that was purchased with funding from a National Institutes of Health SIG grant (no.: S10 OD026929). We thank the captain and crew of the NOAA Ship Reuben Lasker, Rachel Pound from CalCOFI and Harrison Huang and Dylan Inskeep from the California Department of Fish and Wildlife for their assistance with sample collection.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Page: https://calcofi.io/datasets/calcofi_2022-edna/</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -344,49 +390,51 @@
 <h2 id="package-data">Package data<a class="anchor" aria-label="anchor" href="#package-data"></a>
 </h2>
 <p>Small lookup and example datasets ship with the package:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cc_grid</span>          <span class="co"># CalCOFI sampling grid (sf polygons)</span></span>
-<span><span class="co">#&gt; Simple feature collection with 218 features and 7 fields</span></span>
+<span><span class="co">#&gt; Simple feature collection with 225 features and 10 fields</span></span>
 <span><span class="co">#&gt; Geometry type: GEOMETRY</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
-<span><span class="co">#&gt; Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7769 ymax: 49.23891</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7835 ymax: 49.23891</span></span>
 <span><span class="co">#&gt; Geodetic CRS:  WGS 84</span></span>
-<span><span class="co">#&gt; # A tibble: 218 × 8</span></span>
-<span><span class="co">#&gt;    sta_key sta_lin sta_pos sta_dpos sta_shore sta_pattern                              geom zone_key</span></span>
-<span><span class="co">#&gt;  * &lt;chr&gt;     &lt;int&gt;   &lt;int&gt;    &lt;int&gt; &lt;chr&gt;     &lt;chr&gt;                           &lt;POLYGON [°]&gt; &lt;glue&gt;  </span></span>
-<span><span class="co">#&gt;  1 10,0         10       0       20 nearshore historical  ((-124.2721 48.47964, -124.3891 … nearsho…</span></span>
-<span><span class="co">#&gt;  2 10,20        10      20       20 nearshore historical  ((-126.7498 48.80705, -128.4865 … nearsho…</span></span>
-<span><span class="co">#&gt;  3 10,40        10      40       20 nearshore historical  ((-128.4865 48.14038, -130.2005 … nearsho…</span></span>
-<span><span class="co">#&gt;  4 10,60        10      60       20 nearshore historical  ((-130.2005 47.47371, -131.8929 … nearsho…</span></span>
-<span><span class="co">#&gt;  5 10,80        10      80       20 offshore  historical  ((-131.8929 46.80705, -133.5642 … offshor…</span></span>
-<span><span class="co">#&gt;  6 10,100       10     100       20 offshore  historical  ((-133.5642 46.14038, -135.2153 … offshor…</span></span>
-<span><span class="co">#&gt;  7 20,0         20       0       20 nearshore historical  ((-125.4461 47.075, -124.1741 45… nearsho…</span></span>
-<span><span class="co">#&gt;  8 20,20        20      20       20 nearshore historical  ((-125.4461 47.075, -127.1258 46… nearsho…</span></span>
-<span><span class="co">#&gt;  9 20,40        20      40       20 nearshore historical  ((-127.1258 46.40833, -128.785 4… nearsho…</span></span>
-<span><span class="co">#&gt; 10 20,60        20      60       20 nearshore historical  ((-128.785 45.74166, -130.4243 4… nearsho…</span></span>
-<span><span class="co">#&gt; # ℹ 208 more rows</span></span>
+<span><span class="co">#&gt; # A tibble: 225 × 11</span></span>
+<span><span class="co">#&gt;    grid_key       sta_key sta_lin sta_pos sta_dpos sta_shore sta_patt…¹ zone_key sta_type sta_source</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;          &lt;chr&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;int&gt; &lt;chr&gt;     &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;     </span></span>
+<span><span class="co">#&gt;  1 st0-ln10_hist  10,0         10       0       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  2 st20-ln10_hist 10,20        10      20       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  3 st40-ln10_hist 10,40        10      40       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  4 st60-ln10_hist 10,60        10      60       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  5 st80-ln10_hist 10,80        10      80       20 offshore  historical offshor… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  6 st100-ln10_hi… 10,100       10     100       20 offshore  historical offshor… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  7 st0-ln20_hist  20,0         20       0       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  8 st20-ln20_hist 20,20        20      20       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt;  9 st40-ln20_hist 20,40        20      40       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt; 10 st60-ln20_hist 20,60        20      60       20 nearshore historical nearsho… &lt;NA&gt;     previous  </span></span>
+<span><span class="co">#&gt; # ℹ 215 more rows</span></span>
+<span><span class="co">#&gt; # ℹ abbreviated name: ¹​sta_pattern</span></span>
+<span><span class="co">#&gt; # ℹ 1 more variable: geom &lt;GEOMETRY [°]&gt;</span></span>
 <span><span class="va">cc_grid_zones</span>    <span class="co"># zones aggregated by station pattern</span></span>
 <span><span class="co">#&gt; Simple feature collection with 6 features and 8 fields</span></span>
 <span><span class="co">#&gt; Geometry type: GEOMETRY</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
-<span><span class="co">#&gt; Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7769 ymax: 49.23891</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7835 ymax: 49.23891</span></span>
 <span><span class="co">#&gt; Geodetic CRS:  WGS 84</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 9</span></span>
 <span><span class="co">#&gt;   zone_key             sta_pattern sta_shore sta_dpos sta_lin_min sta_lin_max sta_pos_min sta_pos_…¹</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;       &lt;int&gt;       &lt;int&gt;       &lt;int&gt;      &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 nearshore-extended   extended    nearshore        5          60          73          45         60</span></span>
-<span><span class="co">#&gt; 2 offshore-extended    extended    offshore        10          60          73          70        100</span></span>
-<span><span class="co">#&gt; 3 nearshore-historical historical  nearshore       20          10         160         -40         60</span></span>
-<span><span class="co">#&gt; 4 offshore-historical  historical  offshore        20          10         160          80        200</span></span>
-<span><span class="co">#&gt; 5 nearshore-standard   standard    nearshore        5          76          93          25         60</span></span>
-<span><span class="co">#&gt; 6 offshore-standard    standard    offshore        10          76          93          70        120</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;       &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 nearshore-extended   extended    nearshore        5        60          73.3        45           60</span></span>
+<span><span class="co">#&gt; 2 nearshore-historical historical  nearshore       20        10         160         -40           60</span></span>
+<span><span class="co">#&gt; 3 nearshore-standard   standard    nearshore        5        76.7        93.4        26.4         60</span></span>
+<span><span class="co">#&gt; 4 offshore-extended    extended    offshore        10        60          73.3        65          100</span></span>
+<span><span class="co">#&gt; 5 offshore-historical  historical  offshore        20        10         160          80          200</span></span>
+<span><span class="co">#&gt; 6 offshore-standard    standard    offshore        10        76.7        93.3        70          120</span></span>
 <span><span class="co">#&gt; # ℹ abbreviated name: ¹​sta_pos_max</span></span>
 <span><span class="co">#&gt; # ℹ 1 more variable: geom &lt;GEOMETRY [°]&gt;</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cc_places</span><span class="op">)</span>  <span class="co"># geographic places</span></span>
 <span><span class="co">#&gt; Simple feature collection with 6 features and 3 fields</span></span>
 <span><span class="co">#&gt; Geometry type: GEOMETRY</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
-<span><span class="co">#&gt; Bounding box:  xmin: -127.0621 ymin: 33.51603 xmax: -120.8844 ymax: 43.95971</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: -127.9314 ymin: 32.61595 xmax: -120.8927 ymax: 43.95971</span></span>
 <span><span class="co">#&gt; Geodetic CRS:  WGS 84</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
 <span><span class="co">#&gt;   category                 key                   name                                           geom</span></span>
@@ -395,33 +443,33 @@
 <span><span class="co">#&gt; 2 BOEM Wind Planning Areas boem-wpa_NI10-01      California Call Area - M… MULTIPOLYGON (((-121.804…</span></span>
 <span><span class="co">#&gt; 3 BOEM Wind Planning Areas boem-wpa_NK10-04      Oregon Call Area - Brook… MULTIPOLYGON (((-124.707…</span></span>
 <span><span class="co">#&gt; 4 BOEM Wind Planning Areas boem-wpa_NK10-01      Oregon Call Area - Coos … MULTIPOLYGON (((-124.434…</span></span>
-<span><span class="co">#&gt; 5 CalCOFI Zones            cc_nearshore-extended Extended Nearshore        MULTIPOLYGON (((-122.936…</span></span>
-<span><span class="co">#&gt; 6 CalCOFI Zones            cc_offshore-extended  Extended Offshore         POLYGON ((-122.804 34.51…</span></span></code></pre></div>
+<span><span class="co">#&gt; 5 CalCOFI Zones            cc_nearshore-extended Extended Nearshore        MULTIPOLYGON (((-122.626…</span></span>
+<span><span class="co">#&gt; 6 CalCOFI Zones            cc_offshore-extended  Extended Offshore         POLYGON ((-126.7201 32.8…</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="data-architecture">Data architecture<a class="anchor" aria-label="anchor" href="#data-architecture"></a>
 </h2>
 <p>Since the v2026.09 releases each table’s bytes are <strong>content-addressed</strong> objects that the release catalog points at, so a table unchanged between releases is stored, and fetched, once:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>gs<span class="sc">:</span><span class="er">//</span>calcofi<span class="sc">-</span>db<span class="sc">/</span>ducklake<span class="sc">/</span></span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>├── releases<span class="sc">/</span></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>│   ├── latest.txt            → <span class="fu">v2026.09.06</span> (promoted only after test_release.qmd passes)</span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>│   ├── versions.json</span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>│   ├── RELEASES.md           <span class="co"># the database's NEWS file</span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>│   └── v2026.<span class="fl">09.06</span><span class="sc">/</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>│       ├── catalog.json      <span class="co"># tables, row counts, objects[] (path + sha256), views</span></span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>│       ├── metadata.json     <span class="co"># table/column descriptions, units, datasets</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>│       ├── relationships.json</span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>│       ├── datasets.json, taxa.json, integrity.json</span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>│       └── RELEASE_NOTES.md</span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>└── tables<span class="sc">/</span>{table}<span class="sc">/</span>{hash}<span class="sc">/</span>…   <span class="co"># the parquet, one immutable object per table (or partition)</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>gs<span class="sc">:</span><span class="er">//</span>calcofi<span class="sc">-</span>db<span class="sc">/</span>ducklake<span class="sc">/</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>├── releases<span class="sc">/</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>│   ├── latest.txt            → <span class="fu">v2026.09.06</span> (promoted only after test_release.qmd passes)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>│   ├── versions.json</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>│   ├── RELEASES.md           <span class="co"># the database's NEWS file</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>│   └── v2026.<span class="fl">09.06</span><span class="sc">/</span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>│       ├── catalog.json      <span class="co"># tables, row counts, objects[] (path + sha256), views</span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>│       ├── metadata.json     <span class="co"># table/column descriptions, units, datasets</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>│       ├── relationships.json</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>│       ├── datasets.json, taxa.json, integrity.json</span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>│       └── RELEASE_NOTES.md</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>└── tables<span class="sc">/</span>{table}<span class="sc">/</span>{hash}<span class="sc">/</span>…   <span class="co"># the parquet, one immutable object per table (or partition)</span></span></code></pre></div>
 <p>Never build a <code>releases/{v}/parquet/</code> path by hand: <code><a href="reference/cc_catalog.html">cc_catalog()</a></code> → <code><a href="reference/cc_release_sources.html">cc_release_sources()</a></code> → <code><a href="reference/cc_read_parquet_sql.html">cc_read_parquet_sql()</a></code> is how every table here is resolved, and you can hand that SQL fragment to any DuckDB. Details: <a href="https://calcofi.io/docs/data-access.html" class="external-link">Data Access</a>.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cat_</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_catalog.html">cc_catalog</a></span><span class="op">(</span><span class="st">"latest"</span><span class="op">)</span></span>
 <span><span class="va">src</span>  <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_release_sources.html">cc_release_sources</a></span><span class="op">(</span><span class="va">cat_</span>, <span class="st">"obs_env"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">src</span><span class="op">$</span><span class="va">urls</span><span class="op">)</span>                         <span class="co"># one https URL per partition</span></span>
-<span><span class="co">#&gt; [1] 84</span></span>
+<span><span class="co">#&gt; [1] 96</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/substr.html" class="external-link">substr</a></span><span class="op">(</span><span class="fu"><a href="reference/cc_read_parquet_sql.html">cc_read_parquet_sql</a></span><span class="op">(</span><span class="va">src</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">120</span><span class="op">)</span> <span class="co"># read_parquet([...], hive_partitioning = true)</span></span>
-<span><span class="co">#&gt; read_parquet(['https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/a002495adbb</span></span></code></pre></div>
+<span><span class="co">#&gt; read_parquet(['https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/c8abd34b9d7</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>

@@ -13,7 +13,7 @@ pipeline
 ([`test_release.qmd`](https://github.com/CalCOFI/workflows/blob/main/test_release.qmd))
 knits it against every new release *before* promoting it — so a column
 the release renames fails the release, not you. The outputs below are
-from the release named in [Versions](#versions), with calcofi4r 1.24.0.
+from the release named in [Versions](#versions), with calcofi4r 1.35.0.
 
 ## Install
 
@@ -65,10 +65,12 @@ library(dplyr)
 con <- cc_get_db()                       # latest release, every table as a view
 DBI::dbListTables(con)
 #>  [1] "climatology"        "cruise"             "dataset"            "dataset_taxon"     
-#>  [5] "grid"               "lookup"             "measurement_type"   "obs"               
-#>  [9] "obs_attribute"      "obs_bio"            "obs_env"            "region"            
-#> [13] "sample"             "sample_measurement" "sample_spatial"     "ship"              
-#> [17] "spatial"            "spatial_attribute"  "taxon"              "taxon_group"
+#>  [5] "fish"               "grid"               "grid_crosswalk"     "ichthyo_net"       
+#>  [9] "isopycnal"          "lookup"             "measurement_type"   "obs"               
+#> [13] "obs_attribute"      "obs_bio"            "obs_bottle_full"    "obs_env"           
+#> [17] "region"             "sample"             "sample_measurement" "sample_spatial"    
+#> [21] "ship"               "spatial"            "spatial_attribute"  "taxon"             
+#> [25] "taxon_group"
 
 # CTD casts per year: sample is one row per sampling event; datetime is UTC
 DBI::dbGetQuery(con, "
@@ -76,22 +78,24 @@ DBI::dbGetQuery(con, "
   FROM sample s WHERE s.dataset_key = 'calcofi_ctd-cast'
   GROUP BY 1 ORDER BY 1 DESC LIMIT 5")
 #>         year casts
-#> 1 2026-01-01   534
-#> 2 2025-01-01   638
+#> 1 2026-01-01   704
+#> 2 2025-01-01   664
 #> 3 2024-01-01   539
 #> 4 2023-01-01   646
-#> 5 2022-01-01   454
+#> 5 2022-01-01   458
 
 # one-shot, without keeping a connection
 cc_query("SELECT dataset_key, count(*) AS n FROM obs_env GROUP BY 1 ORDER BY 2 DESC")
-#> # A tibble: 5 × 2
-#>   dataset_key                           n
-#>   <chr>                             <dbl>
-#> 1 calcofi_ctd-cast               13295014
-#> 2 calcofi_bottle                 11135600
-#> 3 calcofi_mets                     511459
-#> 4 cce-lter_picoplankton-bacteria    60802
-#> 5 calcofi_dic                        3708
+#> # A tibble: 7 × 2
+#>   dataset_key                   n
+#>   <chr>                     <dbl>
+#> 1 calcofi_ctd-cast       19064356
+#> 2 calcofi_bottle          6886965
+#> 3 calcofi_ctd-derived     2026530
+#> 4 calcofi_bottle-derived  1051544
+#> 5 calcofi_mets             511943
+#> 6 calcofi_dic               16389
+#> 7 cce-lter_iron               170
 
 # lazy dbplyr over a view
 tbl(con, "taxon") |>
@@ -115,7 +119,7 @@ explorer](https://calcofi.io/db-schema/), or from R:
 ``` r
 
 cc_describe_table("sample", con = con)   # columns, units, descriptions from metadata.json
-#> # A tibble: 21 × 6
+#> # A tibble: 22 × 6
 #>    column_name       data_type is_nullable name_long           units           description_md       
 #>    <chr>             <chr>     <chr>       <chr>               <chr>           <chr>                
 #>  1 sample_key        VARCHAR   YES         Sample Key          <NA>            Globally unique even…
@@ -128,19 +132,19 @@ cc_describe_table("sample", con = con)   # columns, units, descriptions from met
 #>  8 cruise_key        VARCHAR   YES         Cruise Key          <NA>            CalCOFI cruise natur…
 #>  9 order_occ         INTEGER   YES         Order of Occupation <NA>            Order in which the s…
 #> 10 latitude          DOUBLE    YES         Latitude            decimal degrees Event latitude (WGS8…
-#> # ℹ 11 more rows
+#> # ℹ 12 more rows
 cc_list_measurement_types(con = con) |> head(8)
 #> # A tibble: 8 × 3
-#>   measurement_type description                                                                 units
-#>   <chr>            <chr>                                                                       <chr>
-#> 1 abundance        Specimen count per net tow (headline occurrence; standardize via std_haul_… count
-#> 2 air_temp_c       Air temperature                                                             deg_C
-#> 3 alkalinity       Total alkalinity                                                            umol…
-#> 4 alkalinity_rep1  Total alkalinity replicate 1                                                umol…
-#> 5 alkalinity_rep2  Total alkalinity replicate 2                                                umol…
-#> 6 ammonia          Ammonia concentration (QC'd)                                                umol…
-#> 7 anchovy_eggs     Northern anchovy egg count                                                  count
-#> 8 atm_pressure_mb  Atmospheric pressure (ship level)                                           mb
+#>   measurement_type  description                                                                units
+#>   <chr>             <chr>                                                                      <chr>
+#> 1 abundance         Number of specimens counted in one net tow. Multiply by the standard haul… count
+#> 2 acoustic_presence Presence (1) or absence (0) of the taxon's calls in one hour of sonobuoy … dime…
+#> 3 air_temp_c        Air temperature                                                            deg_C
+#> 4 alkalinity        Total alkalinity                                                           umol…
+#> 5 alkalinity_rep1   Total alkalinity replicate 1                                               umol…
+#> 6 alkalinity_rep2   Total alkalinity replicate 2                                               umol…
+#> 7 ammonia           Ammonium concentration (QC'd; the source column is named NH3)              umol…
+#> 8 anchovy_eggs      Northern anchovy egg count                                                 count
 ```
 
 ### Read with convenience functions
@@ -164,8 +168,8 @@ anchovy |> count(life_stage, measurement_type) |> collect()
 #> # A tibble: 2 × 3
 #>   life_stage measurement_type     n
 #>   <chr>      <chr>            <dbl>
-#> 1 egg        abundance        15551
-#> 2 larva      abundance        26493
+#> 1 egg        abundance        15305
+#> 2 larva      abundance        26474
 
 # sampling events, filtered by core columns
 cc_read_sample(datasets = "calcofi_bottle", sample_types = "cast") |>
@@ -183,7 +187,8 @@ cc_read_sample(datasets = "calcofi_bottle", sample_types = "cast") |>
 
 `measurement_qual` is each dataset’s *own* code set (bottle/CTD `8` =
 suspect, `9` = missing/bad; DIC WOCE 3/4/9). A flagged value is still a
-row — filter it:
+row — filter it. CTD code `4` (a negative corrected chlorophyll or
+nitrate set to 0 by the provider) is a real value and kept:
 
 ``` r
 
@@ -196,7 +201,61 @@ DBI::dbGetQuery(con, glue::glue("
   WHERE o.dataset_key = 'calcofi_bottle' AND o.measurement_type = 'oxygen_ml_l'
     AND {cc_qual_ok_sql('o')}"))
 #>     n_ok
-#> 1 724175
+#> 1 425628
+```
+
+### Every bottle record, with its record indicator
+
+`obs` holds the bottle file’s observations: `RecInd` `3` (an observed
+bottle) and `5` (the CTD’s value in place of the bottle’s). The file
+also carries values interpolated to standard depths (`7`), extra bottles
+at a duplicate depth (`6`) and values not to be used (`4`); none of
+those feeds `obs`, the climatology or anything else derived. Every
+record is in the supplemental `obs_bottle_full`, same columns as `obs`
+plus `rec_ind`, so you can choose:
+
+``` r
+
+con <- cc_get_db(tables = "obs_bottle_full")   # a supplemental table opens when named
+
+DBI::dbGetQuery(con, "
+  SELECT rec_ind, count(*) AS n_temperatures
+  FROM obs_bottle_full
+  WHERE measurement_type = 'temperature'
+  GROUP BY 1 ORDER BY 1")
+#>   rec_ind n_temperatures
+#> 1       3         468559
+#> 2       4              2
+#> 3       5          80822
+#> 4       6           4202
+#> 5       7         330798
+```
+
+### Anomalies of the derived CTD products
+
+A cast’s mixed-layer depth, chlorophyll-maximum depth and integrated
+chlorophyll are one value per cast.
+[`cc_cast_anomaly()`](https://calcofi.io/calcofi4r/reference/cc_cast_anomaly.md)
+sets each beside the 1993–2013 baseline for its station and its cruise’s
+month (its median cast month, `cruise.month_median`), or its season with
+`season = TRUE` (DJF, MAM, JJA, SON; December with the following
+winter):
+
+``` r
+
+mld <- cc_cast_anomaly(con, "mld_sigma_theta_002", cruise_key = "2026-07-3322")
+dplyr::count(mld, has_baseline = !is.na(anomaly))
+#> # A tibble: 2 × 2
+#>   has_baseline     n
+#>   <lgl>        <int>
+#> 1 FALSE            3
+#> 2 TRUE            69
+summary(mld$anomaly)                     # m; positive = a deeper mixed layer than normal
+#>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+#> -5.2170 -0.3148  2.7323  5.5455 10.2294 31.8923       3
+summary(cc_cast_anomaly(con, "mld_sigma_theta_002", cruise_key = "2026-07-3322", season = TRUE)$anomaly)
+#>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+#> -7.5833 -0.2917  1.7419  5.2155 10.1451 30.0461       1
 ```
 
 ### Match biology to environment
@@ -220,9 +279,9 @@ d |> select(bio_datetime, bio_lat, bio_lon, bio_value, env_value, dist_km, time_
 #> # A tibble: 3 × 7
 #>   bio_datetime        bio_lat bio_lon bio_value env_value dist_km time_diff_hr
 #>   <dttm>                <dbl>   <dbl>     <dbl>     <dbl>   <dbl>        <dbl>
-#> 1 2018-04-19 08:15:00    32.8   -124.     24.6       11.1   0.431        1.37 
-#> 2 2018-04-15 04:33:00    31.7   -123.      4.91      11.4   0.737        0.909
-#> 3 2018-04-08 03:38:00    30.5   -122.     42.2       11.5   0.240        0.858
+#> 1 2018-02-03 10:43:00    32.1   -121.      14.3      12.1   0.502         1.51
+#> 2 2018-02-03 10:43:00    32.1   -121.      33.5      12.1   0.502         1.51
+#> 3 2018-02-03 16:10:00    31.8   -121.      44        11.7   0.182         1.47
 ```
 
 See the [bio–env matching
@@ -241,29 +300,28 @@ cc_list_versions() |> select(version, release_date, tables, total_rows, doi, is_
 #> # A tibble: 3 × 6
 #>   version     release_date tables total_rows doi                     is_latest
 #>   <chr>       <chr>         <int>      <int> <chr>                   <lgl>    
-#> 1 v2026.09.06 2026-09-06       23  348657010 10.5281/zenodo.22514953 TRUE     
-#> 2 v2026.09.04 2026-09-04       23  348657010 10.5281/zenodo.22310858 FALSE    
-#> 3 v2026.08.25 2026-08-25       18  320260205 <NA>                    FALSE
+#> 1 v2026.12.09 2026-12-09       28  387683172 <NA>                    TRUE     
+#> 2 v2026.12.08 2026-12-08       27  386340965 10.5281/zenodo.24983041 FALSE    
+#> 3 v2026.11.26 2026-11-26       27  386215174 10.5281/zenodo.24562907 FALSE
 
 cc_latest_version()                      # what "latest" resolves to right now — record it
-#> [1] "v2026.09.06"
+#> [1] "v2026.12.09"
 con_pinned <- cc_get_db(version = "v2026.08.25")   # a consolidated release stays readable
 DBI::dbGetQuery(con_pinned, "SELECT count(*) AS n FROM cruise")
 #>     n
 #> 1 691
 
 cc_db_info()$version                     # catalog.json for a version
-#> [1] "v2026.09.06"
+#> [1] "v2026.12.09"
 cat(substr(cc_release_notes(), 1, 400))  # its RELEASE_NOTES.md
-#> # CalCOFI integrated database release v2026.09.06
+#> # CalCOFI integrated database release v2026.12.09
 #> 
-#> **Release date:** 2026-09-06 · **promoted** (`latest.txt`)
+#> **Release date:** 2026-12-09 · **promoted** (`latest.txt`)
 #> 
-#> ## The dataset catalog record says what a page needs to say (schema 1.1)
+#> ## Bottle values: only observations feed anything derived, and every record is back with its record indicator
 #> 
-#> `datasets.json` grew five fields, all additive, all read from a registry the team already edits
-#> (calcofi4db 4.5.0; UI plan 2026-09-05 § D-9). Each of them retires a hand-typed map in
-#> calcofi.io's own generator — a f
+#> The bottle database mixes observations with records that are not observations, and its record
+#> indicator (RecInd) is the only thing that tells them apart. The release carried RecI
 ```
 
 ### Cite
@@ -272,13 +330,18 @@ cat(substr(cc_release_notes(), 1, 400))  # its RELEASE_NOTES.md
 
 cites <- cc_cite()                       # the release, then every dataset it carries
 length(cites)
-#> [1] 17
+#> [1] 21
 cat(cites[1:2], sep = "\n\n")
-#> CalCOFI (2026). CalCOFI Integrated Database, release v2026.09.06 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://doi.org/10.5281/zenodo.22514953
+#> CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.09
 #> Page: https://calcofi.io/datasets/release/
 #> 
-#> CalCOFI. (2023). CalCOFI Bottle Database 194903-202105. CalCOFI.org.
-#> Page: https://calcofi.io/datasets/calcofi_bottle/
+#> Patin N, ODonnell G (2026). CalCOFI October 2022 Vertebrate eDNA. Version 1.0. Occurrence dataset. https://ipt-obis.gbif.us/resource?r=calcofi_october2022_edna&v=1.0 https://doi.org/10.15468/n52j6r
+#> 
+#> License: CC-BY-4.0
+#> DOI: https://doi.org/10.15468/n52j6r
+#> Acknowledgement: This work was made possible by the Office of Naval Research Multidisciplinary University Research Initiative (MURI) funding for MMARINeDNA (award no.: N00014-22-1-2719) with additional support from the National Science Foundation (award no.: OCE-2224726). It includes data generated at the UC San Diego IGM Genomics Center utilizing an Illumina NovaSeq 6000 that was purchased with funding from a National Institutes of Health SIG grant (no.: S10 OD026929). We thank the captain and crew of the NOAA Ship Reuben Lasker, Rachel Pound from CalCOFI and Harrison Huang and Dylan Inskeep from the California Department of Fish and Wildlife for their assistance with sample collection.
+#> 
+#> Page: https://calcofi.io/datasets/calcofi_2022-edna/
 ```
 
 ## The CTD team’s PostgreSQL working database (account required)
@@ -300,47 +363,49 @@ Small lookup and example datasets ship with the package:
 ``` r
 
 cc_grid          # CalCOFI sampling grid (sf polygons)
-#> Simple feature collection with 218 features and 7 fields
+#> Simple feature collection with 225 features and 10 fields
 #> Geometry type: GEOMETRY
 #> Dimension:     XY
-#> Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7769 ymax: 49.23891
+#> Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7835 ymax: 49.23891
 #> Geodetic CRS:  WGS 84
-#> # A tibble: 218 × 8
-#>    sta_key sta_lin sta_pos sta_dpos sta_shore sta_pattern                              geom zone_key
-#>  * <chr>     <int>   <int>    <int> <chr>     <chr>                           <POLYGON [°]> <glue>  
-#>  1 10,0         10       0       20 nearshore historical  ((-124.2721 48.47964, -124.3891 … nearsho…
-#>  2 10,20        10      20       20 nearshore historical  ((-126.7498 48.80705, -128.4865 … nearsho…
-#>  3 10,40        10      40       20 nearshore historical  ((-128.4865 48.14038, -130.2005 … nearsho…
-#>  4 10,60        10      60       20 nearshore historical  ((-130.2005 47.47371, -131.8929 … nearsho…
-#>  5 10,80        10      80       20 offshore  historical  ((-131.8929 46.80705, -133.5642 … offshor…
-#>  6 10,100       10     100       20 offshore  historical  ((-133.5642 46.14038, -135.2153 … offshor…
-#>  7 20,0         20       0       20 nearshore historical  ((-125.4461 47.075, -124.1741 45… nearsho…
-#>  8 20,20        20      20       20 nearshore historical  ((-125.4461 47.075, -127.1258 46… nearsho…
-#>  9 20,40        20      40       20 nearshore historical  ((-127.1258 46.40833, -128.785 4… nearsho…
-#> 10 20,60        20      60       20 nearshore historical  ((-128.785 45.74166, -130.4243 4… nearsho…
-#> # ℹ 208 more rows
+#> # A tibble: 225 × 11
+#>    grid_key       sta_key sta_lin sta_pos sta_dpos sta_shore sta_patt…¹ zone_key sta_type sta_source
+#>    <chr>          <chr>     <dbl>   <dbl>    <int> <chr>     <chr>      <chr>    <chr>    <chr>     
+#>  1 st0-ln10_hist  10,0         10       0       20 nearshore historical nearsho… <NA>     previous  
+#>  2 st20-ln10_hist 10,20        10      20       20 nearshore historical nearsho… <NA>     previous  
+#>  3 st40-ln10_hist 10,40        10      40       20 nearshore historical nearsho… <NA>     previous  
+#>  4 st60-ln10_hist 10,60        10      60       20 nearshore historical nearsho… <NA>     previous  
+#>  5 st80-ln10_hist 10,80        10      80       20 offshore  historical offshor… <NA>     previous  
+#>  6 st100-ln10_hi… 10,100       10     100       20 offshore  historical offshor… <NA>     previous  
+#>  7 st0-ln20_hist  20,0         20       0       20 nearshore historical nearsho… <NA>     previous  
+#>  8 st20-ln20_hist 20,20        20      20       20 nearshore historical nearsho… <NA>     previous  
+#>  9 st40-ln20_hist 20,40        20      40       20 nearshore historical nearsho… <NA>     previous  
+#> 10 st60-ln20_hist 20,60        20      60       20 nearshore historical nearsho… <NA>     previous  
+#> # ℹ 215 more rows
+#> # ℹ abbreviated name: ¹​sta_pattern
+#> # ℹ 1 more variable: geom <GEOMETRY [°]>
 cc_grid_zones    # zones aggregated by station pattern
 #> Simple feature collection with 6 features and 8 fields
 #> Geometry type: GEOMETRY
 #> Dimension:     XY
-#> Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7769 ymax: 49.23891
+#> Bounding box:  xmin: -135.2301 ymin: 18.42757 xmax: -105.7835 ymax: 49.23891
 #> Geodetic CRS:  WGS 84
 #> # A tibble: 6 × 9
 #>   zone_key             sta_pattern sta_shore sta_dpos sta_lin_min sta_lin_max sta_pos_min sta_pos_…¹
-#>   <chr>                <chr>       <chr>        <int>       <int>       <int>       <int>      <int>
-#> 1 nearshore-extended   extended    nearshore        5          60          73          45         60
-#> 2 offshore-extended    extended    offshore        10          60          73          70        100
-#> 3 nearshore-historical historical  nearshore       20          10         160         -40         60
-#> 4 offshore-historical  historical  offshore        20          10         160          80        200
-#> 5 nearshore-standard   standard    nearshore        5          76          93          25         60
-#> 6 offshore-standard    standard    offshore        10          76          93          70        120
+#>   <chr>                <chr>       <chr>        <int>       <dbl>       <dbl>       <dbl>      <dbl>
+#> 1 nearshore-extended   extended    nearshore        5        60          73.3        45           60
+#> 2 nearshore-historical historical  nearshore       20        10         160         -40           60
+#> 3 nearshore-standard   standard    nearshore        5        76.7        93.4        26.4         60
+#> 4 offshore-extended    extended    offshore        10        60          73.3        65          100
+#> 5 offshore-historical  historical  offshore        20        10         160          80          200
+#> 6 offshore-standard    standard    offshore        10        76.7        93.3        70          120
 #> # ℹ abbreviated name: ¹​sta_pos_max
 #> # ℹ 1 more variable: geom <GEOMETRY [°]>
 head(cc_places)  # geographic places
 #> Simple feature collection with 6 features and 3 fields
 #> Geometry type: GEOMETRY
 #> Dimension:     XY
-#> Bounding box:  xmin: -127.0621 ymin: 33.51603 xmax: -120.8844 ymax: 43.95971
+#> Bounding box:  xmin: -127.9314 ymin: 32.61595 xmax: -120.8927 ymax: 43.95971
 #> Geodetic CRS:  WGS 84
 #> # A tibble: 6 × 4
 #>   category                 key                   name                                           geom
@@ -349,8 +414,8 @@ head(cc_places)  # geographic places
 #> 2 BOEM Wind Planning Areas boem-wpa_NI10-01      California Call Area - M… MULTIPOLYGON (((-121.804…
 #> 3 BOEM Wind Planning Areas boem-wpa_NK10-04      Oregon Call Area - Brook… MULTIPOLYGON (((-124.707…
 #> 4 BOEM Wind Planning Areas boem-wpa_NK10-01      Oregon Call Area - Coos … MULTIPOLYGON (((-124.434…
-#> 5 CalCOFI Zones            cc_nearshore-extended Extended Nearshore        MULTIPOLYGON (((-122.936…
-#> 6 CalCOFI Zones            cc_offshore-extended  Extended Offshore         POLYGON ((-122.804 34.51…
+#> 5 CalCOFI Zones            cc_nearshore-extended Extended Nearshore        MULTIPOLYGON (((-122.626…
+#> 6 CalCOFI Zones            cc_offshore-extended  Extended Offshore         POLYGON ((-126.7201 32.8…
 ```
 
 ## Data architecture
@@ -388,9 +453,9 @@ Access](https://calcofi.io/docs/data-access.html).
 cat_ <- cc_catalog("latest")
 src  <- cc_release_sources(cat_, "obs_env")
 length(src$urls)                         # one https URL per partition
-#> [1] 84
+#> [1] 96
 substr(cc_read_parquet_sql(src), 1, 120) # read_parquet([...], hive_partitioning = true)
-#> read_parquet(['https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/a002495adbb
+#> read_parquet(['https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/c8abd34b9d7
 ```
 
 ## Documentation
