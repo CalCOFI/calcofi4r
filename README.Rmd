@@ -138,6 +138,24 @@ DBI::dbGetQuery(con, glue::glue("
     AND {cc_qual_ok_sql('o')}"))
 ```
 
+### Every bottle record, with its record indicator
+
+`obs` holds the bottle file's observations: `RecInd` `3` (an observed bottle) and `5` (the
+CTD's value in place of the bottle's). The file also carries values interpolated to standard
+depths (`7`), extra bottles at a duplicate depth (`6`) and values not to be used (`4`); none of
+those feeds `obs`, the climatology or anything else derived. Every record is in the
+supplemental `obs_bottle_full`, same columns as `obs` plus `rec_ind`, so you can choose:
+
+```{r rec_ind}
+con <- cc_get_db(tables = "obs_bottle_full")   # a supplemental table opens when named
+
+DBI::dbGetQuery(con, "
+  SELECT rec_ind, count(*) AS n_temperatures
+  FROM obs_bottle_full
+  WHERE measurement_type = 'temperature'
+  GROUP BY 1 ORDER BY 1")
+```
+
 ### Anomalies of the derived CTD products
 
 A cast's mixed-layer depth, chlorophyll-maximum depth and integrated chlorophyll are one value per
