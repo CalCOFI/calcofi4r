@@ -46,18 +46,18 @@ The package provides convenience functions for common operations:
 # list available versions
 cc_list_versions()
 #> # A tibble: 52 × 9
-#>    version     release_date tables total_rows size_mb consolidated doi          
-#>    <chr>       <chr>         <int>      <int>   <dbl> <lgl>        <chr>        
-#>  1 v2026.12.09 2026-12-09       28  387683172   2815. FALSE        NA           
-#>  2 v2026.12.08 2026-12-08       27  386340965   2823. FALSE        10.5281/zeno…
-#>  3 v2026.11.26 2026-11-26       27  386215174   2823. FALSE        10.5281/zeno…
-#>  4 v2026.11.25 2026-11-25       27  386215174   2758. FALSE        10.5281/zeno…
-#>  5 v2026.11.18 2026-11-18       27  386178025   2758. FALSE        10.5281/zeno…
-#>  6 v2026.11.14 2026-11-14       27  385623162   2755. FALSE        10.5281/zeno…
-#>  7 v2026.11.12 2026-11-12       26  386813199   2756. FALSE        10.5281/zeno…
-#>  8 v2026.11.09 2026-11-09       26  386813199   2951. FALSE        10.5281/zeno…
-#>  9 v2026.11.05 2026-11-05       26  385903651   2767  FALSE        10.5281/zeno…
-#> 10 v2026.11.04 2026-11-04       26  385501687   3054. FALSE        10.5281/zeno…
+#>    version     release_date tables total_rows size_mb doi           consolidated
+#>    <chr>       <chr>         <int>      <int>   <dbl> <chr>         <lgl>       
+#>  1 v2026.12.09 2026-12-09       28  387683172   2815. 10.5281/zeno… FALSE       
+#>  2 v2026.12.08 2026-12-08       27  386340965   2823. 10.5281/zeno… FALSE       
+#>  3 v2026.11.26 2026-11-26       27  386215174   2823. 10.5281/zeno… FALSE       
+#>  4 v2026.11.25 2026-11-25       27  386215174   2758. 10.5281/zeno… FALSE       
+#>  5 v2026.11.18 2026-11-18       27  386178025   2758. 10.5281/zeno… FALSE       
+#>  6 v2026.11.14 2026-11-14       27  385623162   2755. 10.5281/zeno… FALSE       
+#>  7 v2026.11.12 2026-11-12       26  386813199   2756. 10.5281/zeno… FALSE       
+#>  8 v2026.11.09 2026-11-09       26  386813199   2951. 10.5281/zeno… FALSE       
+#>  9 v2026.11.05 2026-11-05       26  385903651   2767  10.5281/zeno… FALSE       
+#> 10 v2026.11.04 2026-11-04       26  385501687   3054. 10.5281/zeno… FALSE       
 #> # ℹ 42 more rows
 #> # ℹ 2 more variables: retired <df[,3]>, is_latest <lgl>
 

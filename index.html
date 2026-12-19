@@ -68,7 +68,7 @@
 
     <a class="navbar-brand me-2" href="index.html">calcofi4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.35.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.35.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -272,7 +272,7 @@
 <div class="section level3">
 <h3 id="every-bottle-record-with-its-record-indicator">Every bottle record, with its record indicator<a class="anchor" aria-label="anchor" href="#every-bottle-record-with-its-record-indicator"></a>
 </h3>
-<p><code>obs</code> holds the bottle file’s observations: <code>RecInd</code> <code>3</code> (an observed bottle) and <code>5</code> (the CTD’s value in place of the bottle’s). The file also carries values interpolated to standard depths (<code>7</code>), extra bottles at a duplicate depth (<code>6</code>) and values not to be used (<code>4</code>); none of those feeds <code>obs</code>, the climatology or anything else derived. Every record is in the supplemental <code>obs_bottle_full</code>, same columns as <code>obs</code> plus <code>rec_ind</code>, so you can choose:</p>
+<p><code>obs</code> holds the bottle file’s observations: <code>RecInd</code> <code>3</code> (an observed bottle) and <code>5</code> (the CTD’s value in place of the bottle’s). The file also carries values interpolated to standard depths (<code>7</code>) and values not to be used (<code>4</code>); neither feeds <code>obs</code>, the climatology or anything else derived. An extra bottle at a duplicate depth (<code>6</code>) has no row of its own in <code>obs</code>: where it sits within 1 m of an observed bottle on the same cast and the two agree (within the 90th percentile of such differences for that variable, neither flagged), the observed bottle’s value in <code>obs</code> is the mean of the two, and <code>obs_attribute</code> marks it (<code>bin_label</code> <code>mean_with_duplicate_bottle</code>). Every record, with the source’s own value, is in the supplemental <code>obs_bottle_full</code>, same columns as <code>obs</code> plus <code>rec_ind</code>, so you can choose:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">con</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cc_get_db.html">cc_get_db</a></span><span class="op">(</span>tables <span class="op">=</span> <span class="st">"obs_bottle_full"</span><span class="op">)</span>   <span class="co"># a supplemental table opens when named</span></span>
 <span></span>

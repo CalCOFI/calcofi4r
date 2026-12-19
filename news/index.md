@@ -1,5 +1,20 @@
 # Changelog
 
+## calcofi4r 1.35.1
+
+- **Loads against highcharter 12.6.0.** highcharter 12.6.0 (CRAN,
+  2026-12-13) removed `hc_yAxis_multiples()`, so
+  [`library(calcofi4r)`](https://calcofi.io/calcofi4r) stopped with
+  “object ‘hc_yAxis_multiples’ is not exported by
+  ‘namespace:highcharter’”.
+  [`plot_ts()`](https://calcofi.io/calcofi4r/reference/plot_ts.md) now
+  sets its two y axes itself, which gives the same chart under
+  highcharter 0.9.x and 12.x. It also imports `hcaes` and `JS`, which it
+  called without importing. A test checks that every highcharter import
+  resolves and that
+  [`plot_ts()`](https://calcofi.io/calcofi4r/reference/plot_ts.md)
+  returns a `highchart` with two y axes.
+
 ## calcofi4r 1.35.0
 
 - **[`cc_isopycnal_anomaly()`](https://calcofi.io/calcofi4r/reference/cc_isopycnal_anomaly.md)

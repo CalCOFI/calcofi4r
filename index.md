@@ -208,10 +208,15 @@ DBI::dbGetQuery(con, glue::glue("
 
 `obs` holds the bottle file’s observations: `RecInd` `3` (an observed
 bottle) and `5` (the CTD’s value in place of the bottle’s). The file
-also carries values interpolated to standard depths (`7`), extra bottles
-at a duplicate depth (`6`) and values not to be used (`4`); none of
-those feeds `obs`, the climatology or anything else derived. Every
-record is in the supplemental `obs_bottle_full`, same columns as `obs`
+also carries values interpolated to standard depths (`7`) and values not
+to be used (`4`); neither feeds `obs`, the climatology or anything else
+derived. An extra bottle at a duplicate depth (`6`) has no row of its
+own in `obs`: where it sits within 1 m of an observed bottle on the same
+cast and the two agree (within the 90th percentile of such differences
+for that variable, neither flagged), the observed bottle’s value in
+`obs` is the mean of the two, and `obs_attribute` marks it (`bin_label`
+`mean_with_duplicate_bottle`). Every record, with the source’s own
+value, is in the supplemental `obs_bottle_full`, same columns as `obs`
 plus `rec_ind`, so you can choose:
 
 ``` r
