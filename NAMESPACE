@@ -201,6 +201,7 @@ importFrom(gsw,
   gsw_spiciness0
 )
 importFrom(highcharter,
+  JS,
   datetime_to_timestamp,
   hc_add_series,
   hc_chart,
@@ -210,7 +211,7 @@ importFrom(highcharter,
   hc_rangeSelector,
   hc_tooltip,
   hc_xAxis,
-  hc_yAxis_multiples,
+  hcaes,
   highchart
 )
 importFrom(htmltools,
