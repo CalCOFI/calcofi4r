@@ -17,12 +17,11 @@ a \code{DBI::dbConnect()} object
 \lifecycle{deprecated}
 
 This function is deprecated. For the public releases use \code{\link{cc_get_db}}
-(DuckDB over Parquet); for the multi-user PostgreSQL database (CTD QA/QC,
-database \code{calcofi}) use \code{\link{cc_pg_connect}}, which reads your
-role and password from \code{~/.pgpass} instead of a password file.
+(DuckDB over Parquet, no account needed).
 
-Note that you must either be running this from the CalCOFI server or have a
-\href{https://github.com/calcofi/server#ssh-tunnel-connection-to-postgis-db}{tunnelled SSH connection}
+It opens the legacy administrator connection to the \code{gis} database on the
+CalCOFI server, so you must either be running it from the CalCOFI server or
+have a \href{https://github.com/calcofi/server#ssh-tunnel-connection-to-postgis-db}{tunnelled SSH connection}
 with a user account on the server and the password in a file located at
 \code{"~/.calcofi_db_pass.txt"}.
 }

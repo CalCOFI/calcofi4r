@@ -7,8 +7,7 @@
 
 R package for accessing and visualizing CalCOFI data: the public,
 versioned database releases (DuckDB over Parquet on Google Cloud
-Storage, no account needed) and the CTD team’s PostgreSQL working
-database (account required). The Python sibling is
+Storage, no account needed). The Python sibling is
 [calcofi4py](https://calcofi.io/calcofi4py/) — same verbs, same
 defaults.
 
@@ -18,7 +17,7 @@ pipeline
 ([`test_release.qmd`](https://github.com/CalCOFI/workflows/blob/main/test_release.qmd))
 knits it against every new release *before* promoting it — so a column
 the release renames fails the release, not you. The outputs below are
-from the release named in [Versions](#versions), with calcofi4r 1.35.0.
+from the release named in [Versions](#versions), with calcofi4r 1.36.0.
 
 ## Install
 
@@ -68,9 +67,9 @@ DBI::dbListTables(con)
 #>  [5] "fish"               "grid"               "grid_crosswalk"     "ichthyo_net"       
 #>  [9] "isopycnal"          "lookup"             "measurement_type"   "obs"               
 #> [13] "obs_attribute"      "obs_bio"            "obs_bottle_full"    "obs_env"           
-#> [17] "region"             "sample"             "sample_measurement" "sample_spatial"    
-#> [21] "ship"               "spatial"            "spatial_attribute"  "taxon"             
-#> [25] "taxon_group"
+#> [17] "obs_mets_full"      "region"             "sample"             "sample_measurement"
+#> [21] "sample_spatial"     "ship"               "spatial"            "spatial_attribute" 
+#> [25] "taxon"              "taxon_group"
 
 # CTD casts per year: sample is one row per sampling event; datetime is UTC
 DBI::dbGetQuery(con, "
@@ -296,7 +295,7 @@ cc_list_versions() |> select(version, release_date, tables, total_rows, doi, is_
 #> # A tibble: 3 × 6
 #>   version     release_date tables total_rows doi                     is_latest
 #>   <chr>       <chr>         <int>      <int> <chr>                   <lgl>    
-#> 1 v2026.12.09 2026-12-09       28  387683172 <NA>                    TRUE     
+#> 1 v2026.12.09 2026-12-09       28  387683172 10.5281/zenodo.25029690 TRUE     
 #> 2 v2026.12.08 2026-12-08       27  386340965 10.5281/zenodo.24983041 FALSE    
 #> 3 v2026.11.26 2026-11-26       27  386215174 10.5281/zenodo.24562907 FALSE
 
@@ -327,7 +326,7 @@ cites <- cc_cite()                       # the release, then every dataset it ca
 length(cites)
 #> [1] 21
 cat(cites[1:2], sep = "\n\n")
-#> CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.09
+#> CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://doi.org/10.5281/zenodo.25029690
 #> Page: https://calcofi.io/datasets/release/
 #> 
 #> Patin N, ODonnell G (2026). CalCOFI October 2022 Vertebrate eDNA. Version 1.0. Occurrence dataset. https://ipt-obis.gbif.us/resource?r=calcofi_october2022_edna&v=1.0 https://doi.org/10.15468/n52j6r
@@ -338,17 +337,6 @@ cat(cites[1:2], sep = "\n\n")
 #> 
 #> Page: https://calcofi.io/datasets/calcofi_2022-edna/
 ```
-
-## The CTD team’s PostgreSQL working database (account required)
-
-Private, multi-user, reached over SSH — see [Server
-Access](https://calcofi.io/docs/server-access.html) for the account, the
-`~/.ssh/config` alias `calcofi`, and the `~/.pgpass` file (your password
-lives there and in no script, ever). `cc_pg_connect(tunnel = TRUE)`
-opens the tunnel for you; `cc_pg_attach(con)` ATTACHes PostgreSQL to a
-`cc_get_db()` DuckDB connection as the catalog `pg`, so one query can
-join the public release to the team’s working state. See
-`?cc_pg_connect`.
 
 ## Package data
 
