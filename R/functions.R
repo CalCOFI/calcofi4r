@@ -1031,6 +1031,20 @@ map_env <- function(env_hex_list, env_scale_list, env_stat_label, env_var_label,
 }
 
 
+# set several y axes on a highchart. highcharter 12.6.0 removed hc_yAxis_multiples()
+# (replaced by hc_yAxis(hc, axis1, axis2)); 0.9.x errors on unnamed lists in hc_yAxis().
+# both versions store the axes as an unnamed list in hc$x$hc_opts$yAxis, so set that
+# directly rather than depend on either helper.
+cc_hc_yaxes <- function(hc, ...) {
+  stopifnot(inherits(hc, "highchart"))
+  axes <- list(...)
+  if (length(axes) == 1 && is.null(names(axes)) && is.null(names(axes[[1]])))
+    axes <- axes[[1]]  # one list of axis lists
+  stopifnot(length(axes) >= 1, all(vapply(axes, is.list, logical(1))))
+  hc$x$hc_opts$yAxis <- unname(axes)
+  hc
+}
+
 #' Create Dual-Panel Time Series Plot
 #'
 #' Generates an interactive Highcharts plot with species abundance and
@@ -1063,7 +1077,7 @@ map_env <- function(env_hex_list, env_scale_list, env_stat_label, env_var_label,
 #' @seealso \code{\link{prep_ts_sp}} for species time series data
 #' @seealso \code{\link{prep_ts_env}} for environmental time series data
 #'
-#' @importFrom highcharter highchart hc_chart hc_exporting hc_xAxis hc_yAxis_multiples hc_tooltip hc_rangeSelector hc_plotOptions hc_legend hc_add_series datetime_to_timestamp
+#' @importFrom highcharter highchart hc_chart hc_exporting hc_xAxis hc_tooltip hc_rangeSelector hc_plotOptions hc_legend hc_add_series datetime_to_timestamp hcaes JS
 #' @importFrom dplyr mutate bind_rows arrange distinct filter
 #'
 #' @concept visualize
@@ -1128,7 +1142,7 @@ plot_ts <- function(sp_ts, env_ts, ts_res, sel_env_var, is_dark = TRUE, env_labe
     hc_xAxis(
       type = "datetime", crosshair = TRUE,
       labels = list(style = list(color = text_color))) |>
-    hc_yAxis_multiples(
+    cc_hc_yaxes(
       list(
         title = list(text = "Average Species Abundance", style = list(color = text_color)),
         height = "47%", top = "0%", offset = 0,
