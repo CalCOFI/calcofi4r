@@ -33,8 +33,9 @@ dbListTables(con)
 #> [10] "lookup"             "measurement_type"   "obs"               
 #> [13] "obs_attribute"      "obs_bio"            "obs_env"           
 #> [16] "region"             "sample"             "sample_measurement"
-#> [19] "sample_spatial"     "ship"               "spatial"           
-#> [22] "spatial_attribute"  "taxon"              "taxon_group"
+#> [19] "sample_spatial"     "sample_track"       "ship"              
+#> [22] "spatial"            "spatial_attribute"  "taxon"             
+#> [25] "taxon_group"
 ```
 
 ## Convenience Functions
@@ -45,20 +46,20 @@ The package provides convenience functions for common operations:
 
 # list available versions
 cc_list_versions()
-#> # A tibble: 52 × 9
-#>    version     release_date tables total_rows size_mb doi           consolidated
-#>    <chr>       <chr>         <int>      <int>   <dbl> <chr>         <lgl>       
-#>  1 v2026.12.09 2026-12-09       28  387683172   2815. 10.5281/zeno… FALSE       
-#>  2 v2026.12.08 2026-12-08       27  386340965   2823. 10.5281/zeno… FALSE       
-#>  3 v2026.11.26 2026-11-26       27  386215174   2823. 10.5281/zeno… FALSE       
-#>  4 v2026.11.25 2026-11-25       27  386215174   2758. 10.5281/zeno… FALSE       
-#>  5 v2026.11.18 2026-11-18       27  386178025   2758. 10.5281/zeno… FALSE       
-#>  6 v2026.11.14 2026-11-14       27  385623162   2755. 10.5281/zeno… FALSE       
-#>  7 v2026.11.12 2026-11-12       26  386813199   2756. 10.5281/zeno… FALSE       
-#>  8 v2026.11.09 2026-11-09       26  386813199   2951. 10.5281/zeno… FALSE       
-#>  9 v2026.11.05 2026-11-05       26  385903651   2767  10.5281/zeno… FALSE       
-#> 10 v2026.11.04 2026-11-04       26  385501687   3054. 10.5281/zeno… FALSE       
-#> # ℹ 42 more rows
+#> # A tibble: 53 × 9
+#>    version     release_date tables total_rows size_mb consolidated doi          
+#>    <chr>       <chr>         <int>      <int>   <dbl> <lgl>        <chr>        
+#>  1 v2026.12.19 2026-12-19       29  396280191   2866. FALSE        NA           
+#>  2 v2026.12.09 2026-12-09       28  387683172   2815. FALSE        10.5281/zeno…
+#>  3 v2026.12.08 2026-12-08       27  386340965   2823. FALSE        10.5281/zeno…
+#>  4 v2026.11.26 2026-11-26       27  386215174   2823. FALSE        10.5281/zeno…
+#>  5 v2026.11.25 2026-11-25       27  386215174   2758. FALSE        10.5281/zeno…
+#>  6 v2026.11.18 2026-11-18       27  386178025   2758. FALSE        10.5281/zeno…
+#>  7 v2026.11.14 2026-11-14       27  385623162   2755. FALSE        10.5281/zeno…
+#>  8 v2026.11.12 2026-11-12       26  386813199   2756. FALSE        10.5281/zeno…
+#>  9 v2026.11.09 2026-11-09       26  386813199   2951. FALSE        10.5281/zeno…
+#> 10 v2026.11.05 2026-11-05       26  385903651   2767  FALSE        10.5281/zeno…
+#> # ℹ 43 more rows
 #> # ℹ 2 more variables: retired <df[,3]>, is_latest <lgl>
 
 # list tables (con = reuses the connection opened above)
@@ -69,8 +70,9 @@ cc_list_tables(con = con)
 #> [10] "lookup"             "measurement_type"   "obs"               
 #> [13] "obs_attribute"      "obs_bio"            "obs_env"           
 #> [16] "region"             "sample"             "sample_measurement"
-#> [19] "sample_spatial"     "ship"               "spatial"           
-#> [22] "spatial_attribute"  "taxon"              "taxon_group"
+#> [19] "sample_spatial"     "sample_track"       "ship"              
+#> [22] "spatial"            "spatial_attribute"  "taxon"             
+#> [25] "taxon_group"
 
 # describe a table
 cc_describe_table("obs", con = con)
@@ -99,18 +101,18 @@ cc_describe_table("obs", con = con)
 # list measurement types
 cc_list_measurement_types(con = con) |> head(10)
 #> # A tibble: 10 × 3
-#>    measurement_type    description                                         units
-#>    <chr>               <chr>                                               <chr>
-#>  1 abundance           Number of specimens counted in one net tow. Multip… count
-#>  2 acoustic_presence   Presence (1) or absence (0) of the taxon's calls i… dime…
-#>  3 air_temp_c          Air temperature                                     deg_C
-#>  4 alkalinity          Total alkalinity                                    umol…
-#>  5 alkalinity_rep1     Total alkalinity replicate 1                        umol…
-#>  6 alkalinity_rep2     Total alkalinity replicate 2                        umol…
-#>  7 ammonia             Ammonium concentration (QC'd; the source column is… umol…
-#>  8 anchovy_eggs        Northern anchovy egg count                          count
-#>  9 atm_pressure_mb     Atmospheric pressure (ship level)                   mb   
-#> 10 atm_pressure_slc_mb Atmospheric pressure (sea-level corrected)          mb
+#>    measurement_type   description                                          units
+#>    <chr>              <chr>                                                <chr>
+#>  1 abundance          Number of specimens counted in one net tow, as the … count
+#>  2 acoustic_presence  Presence (1) or absence (0) of the taxon's calls in… dime…
+#>  3 air_temp_c         Air temperature                                      deg_C
+#>  4 aliquot_adjustment Correction factor the provider applied to a tow's c… dime…
+#>  5 aliquot_pct        Percentage of the sample preserved out of 100% coll… perc…
+#>  6 alkalinity         Total alkalinity                                     umol…
+#>  7 alkalinity_rep1    Total alkalinity replicate 1                         umol…
+#>  8 alkalinity_rep2    Total alkalinity replicate 2                         umol…
+#>  9 ammonia            Ammonium concentration (QC'd; the source column is … umol…
+#> 10 anchovy_eggs       Northern anchovy egg count                           count
 ```
 
 ### Read Data Directly
@@ -191,20 +193,20 @@ tibble(
     dbGetQuery(con, sprintf("SELECT COUNT(*) as n FROM %s", t))$n
   })) |>
   arrange(desc(rows))
-#> # A tibble: 24 × 2
+#> # A tibble: 25 × 2
 #>    table                  rows
 #>    <chr>                 <dbl>
-#>  1 obs                31144603
-#>  2 obs_env            29557897
-#>  3 sample_spatial      2295489
-#>  4 climatology         1922529
-#>  5 obs_bio             1586706
-#>  6 sample              1467351
-#>  7 sample_measurement   843553
-#>  8 isopycnal            709787
-#>  9 obs_attribute        455195
-#> 10 ichthyo_net           77888
-#> # ℹ 14 more rows
+#>  1 obs                33130120
+#>  2 obs_env            29910930
+#>  3 obs_bio             3219190
+#>  4 sample_spatial      2287399
+#>  5 climatology         1922529
+#>  6 sample_measurement  1815554
+#>  7 sample              1465047
+#>  8 isopycnal            713637
+#>  9 obs_attribute        574756
+#> 10 ichthyo_net           76777
+#> # ℹ 15 more rows
 ```
 
 ## Query Environmental Data
@@ -422,16 +424,16 @@ top_species <- dbGetQuery(con, "
 
 top_species
 #>              scientific_name                common_name total_count n_samples
-#> 1                  Teleostei       Unidentified Teliost     9016352     61933
-#> 2           Engraulis mordax           Northern anchovy     6415353     29497
-#> 3            Sardinops sagax Pacific sardine (pilchard)      902351      9883
-#> 4       Merluccius productus    Pacific hake or whiting      881780     12872
-#> 5       Vinciguerria lucetia           Panama lightfish      422288     14858
-#> 6                   Sebastes                 Rockfishes      240613     18574
-#> 7      Trachurus symmetricus              Jack mackerel      193469      9564
-#> 8      Leuroglossus stilbius    California smoothtongue      163247     12669
-#> 9  Stenobrachius leucopsarus          Northern lampfish      142382     12919
-#> 10     Triphoturus mexicanus           Mexican lampfish      138132     14610
+#> 1                  Teleostei       Unidentified Teliost     9024922     62048
+#> 2           Engraulis mordax           Northern anchovy     6481268     29583
+#> 3            Sardinops sagax Pacific sardine (pilchard)      902531      9907
+#> 4       Merluccius productus    Pacific hake or whiting      884878     12943
+#> 5       Vinciguerria lucetia           Panama lightfish      422560     14886
+#> 6                   Sebastes                 Rockfishes      241579     18637
+#> 7      Trachurus symmetricus              Jack mackerel      194011      9606
+#> 8      Leuroglossus stilbius    California smoothtongue      164891     12739
+#> 9  Stenobrachius leucopsarus          Northern lampfish      142647     12967
+#> 10     Triphoturus mexicanus           Mexican lampfish      138204     14626
 ```
 
 ### Species Distribution
@@ -508,65 +510,65 @@ dbGetQuery(con, "
 #> 1            abundance
 #> 2    acoustic_presence
 #> 3           air_temp_c
-#> 4           alkalinity
-#> 5      alkalinity_rep1
-#> 6      alkalinity_rep2
-#> 7              ammonia
-#> 8         anchovy_eggs
-#> 9      atm_pressure_mb
-#> 10 atm_pressure_slc_mb
-#> 11 barometric_pressure
-#> 12    beam_attenuation
-#> 13            beaufort
-#> 14            behavior
-#> 15         body_length
-#> 16        bottom_depth
-#> 17      bottom_depth_m
-#> 18   bottom_depth_mb_m
-#> 19        btl_ammonium
-#> 20   btl_chlorophyll_a
-#>                                                                                                                                                                                        description
-#> 1                                                                                                Number of specimens counted in one net tow. Multiply by the standard haul factor to compare tows.
-#> 2  Presence (1) or absence (0) of the taxon's calls in one hour of sonobuoy recording, scanned as 60-s spectrogram windows (headline occurrence; the call types heard are obs_attribute call_type)
-#> 3                                                                                                                                                                                  Air temperature
-#> 4                                                                                                                                                                                 Total alkalinity
-#> 5                                                                                                                                                                     Total alkalinity replicate 1
-#> 6                                                                                                                                                                     Total alkalinity replicate 2
-#> 7                                                                                                                                    Ammonium concentration (QC'd; the source column is named NH3)
-#> 8                                                                                                                                                                       Northern anchovy egg count
-#> 9                                                                                                                                                                Atmospheric pressure (ship level)
-#> 10                                                                                                                                                      Atmospheric pressure (sea-level corrected)
-#> 11                                                                                                                                                                             Barometric pressure
-#> 12                                                                                                                                                                    Beam attenuation coefficient
-#> 13                                                                                                                            Beaufort sea state at a cetacean sighting (obs_attribute, bin_value)
-#> 14                                                                                                                   Seabird/marine-mammal behavior category (obs_attribute; e.g. Flying, Feeding)
-#> 15                                                                                                                                                  Body length of larvae, counted by length class
-#> 16                                                                                                                            Water depth at the sampling event (sea floor depth beneath the cast)
-#> 17                                                                                                                                                                      Bottom depth (single-beam)
-#> 18                                                                                                                                                                        Bottom depth (multibeam)
-#> 19                                                                                                                                                                                 Bottle ammonium
-#> 20                                                                                                                                                                            Bottle chlorophyll-a
+#> 4   aliquot_adjustment
+#> 5          aliquot_pct
+#> 6           alkalinity
+#> 7      alkalinity_rep1
+#> 8      alkalinity_rep2
+#> 9              ammonia
+#> 10        anchovy_eggs
+#> 11     atm_pressure_mb
+#> 12 atm_pressure_slc_mb
+#> 13 barometric_pressure
+#> 14    beam_attenuation
+#> 15            beaufort
+#> 16            behavior
+#> 17         body_length
+#> 18        bottom_depth
+#> 19      bottom_depth_m
+#> 20   bottom_depth_mb_m
+#>                                                                                                                                                                                                                                                                            description
+#> 1  Number of specimens counted in one net tow, as the provider reports it. Only the SWFSC fish egg and larva tows (swfsc_ichthyo) carry a standard haul factor (std_haul_factor) to compare tows; other datasets carry their own effort in sample_measurement, such as volume_sampled.
+#> 2                                                                                      Presence (1) or absence (0) of the taxon's calls in one hour of sonobuoy recording, scanned as 60-s spectrogram windows (headline occurrence; the call types heard are obs_attribute call_type)
+#> 3                                                                                                                                                                                                                                                                      Air temperature
+#> 4                                                                                                                       Correction factor the provider applied to a tow's counts (provider's 'Aliquot Adjustment Value'; event-level). No row where the provider wrote 'No Adjustment'
+#> 5                                                                                                                                                                                Percentage of the sample preserved out of 100% collected (provider's 'Aliquot %'; event-level effort)
+#> 6                                                                                                                                                                                                                                                                     Total alkalinity
+#> 7                                                                                                                                                                                                                                                         Total alkalinity replicate 1
+#> 8                                                                                                                                                                                                                                                         Total alkalinity replicate 2
+#> 9                                                                                                                                                                                                                        Ammonium concentration (QC'd; the source column is named NH3)
+#> 10                                                                                                                                                                                                                                                          Northern anchovy egg count
+#> 11                                                                                                                                                                                                                                                   Atmospheric pressure (ship level)
+#> 12                                                                                                                                                                                                                                          Atmospheric pressure (sea-level corrected)
+#> 13                                                                                                                                                                                                                                                                 Barometric pressure
+#> 14                                                                                                                                                                                                                                                        Beam attenuation coefficient
+#> 15                                                                                                                                                                                                                Beaufort sea state at a cetacean sighting (obs_attribute, bin_value)
+#> 16                                                                                                                                                                                                       Seabird/marine-mammal behavior category (obs_attribute; e.g. Flying, Feeding)
+#> 17                                                                                                                                                                                                                                      Body length of larvae, counted by length class
+#> 18                                                                                                                                                                                                                Water depth at the sampling event (sea floor depth beneath the cast)
+#> 19                                                                                                                                                                                                                                                          Bottom depth (single-beam)
+#> 20                                                                                                                                                                                                                                                            Bottom depth (multibeam)
 #>            units
 #> 1          count
 #> 2  dimensionless
 #> 3          deg_C
-#> 4        umol/kg
-#> 5        umol/kg
+#> 4  dimensionless
+#> 5        percent
 #> 6        umol/kg
-#> 7         umol/L
-#> 8          count
-#> 9             mb
-#> 10            mb
-#> 11     millibars
-#> 12           1/m
-#> 13      Beaufort
-#> 14          <NA>
-#> 15            mm
-#> 16             m
-#> 17             m
+#> 7        umol/kg
+#> 8        umol/kg
+#> 9         umol/L
+#> 10         count
+#> 11            mb
+#> 12            mb
+#> 13     millibars
+#> 14           1/m
+#> 15      Beaufort
+#> 16          <NA>
+#> 17            mm
 #> 18             m
-#> 19        umol/L
-#> 20          ug/L
+#> 19             m
+#> 20             m
 ```
 
 ## Disconnect
