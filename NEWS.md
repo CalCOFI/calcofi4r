@@ -1,3 +1,13 @@
+# calcofi4r 1.36.0
+
+- **Removed `cc_pg_connect()`, `cc_pg_tunnel()` / `cc_pg_tunnel_close()` and `cc_pg_attach()`**
+  (added in 1.8.0). They connected to the CTD team's multi-user PostgreSQL database on the
+  CalCOFI server, which is being retired: the CTD team does not need it, and it never held an
+  accepted flag. Everything the package reads comes from the public releases through
+  `cc_get_db()` (DuckDB over Parquet, no account needed). The deprecated `cc_db_connect()`
+  now points only to `cc_get_db()`. `processx` is no longer a suggested dependency. Nothing else
+  changes.
+
 # calcofi4r 1.35.1
 
 - **Loads against highcharter 12.6.0.** highcharter 12.6.0 (CRAN, 2026-12-13) removed

@@ -1,6 +1,6 @@
 Package: calcofi4r
 Title: CalCOFI R helper functions
-Version: 1.35.1
+Version: 1.36.0
 URL: https://calcofi.io/calcofi4r
 BugReports: https://github.com/calcofi/calcofi4r/issues
 Authors@R: c(
@@ -72,7 +72,6 @@ Remotes:
 Suggests:
     curl,
     DiagrammeR,
-    processx,
     DiagrammeRsvg,
     knitr,
     patchwork,
