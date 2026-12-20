@@ -28,7 +28,7 @@ interactive plot of
 
 ``` r
 (r_tif <- tempfile(fileext=".tif"))
-#> [1] "/tmp/RtmptdSUnb/file1f721715612.tif"
+#> [1] "/tmp/RtmpO8IH5F/file1ea0300ba5b8.tif"
 
 # use second variable from previously fetched v
 c(v$table_field[2], v$plot_label[2])

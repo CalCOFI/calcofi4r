@@ -1,5 +1,20 @@
 # Changelog
 
+## calcofi4r 1.36.0
+
+- **Removed `cc_pg_connect()`, `cc_pg_tunnel()` / `cc_pg_tunnel_close()`
+  and `cc_pg_attach()`** (added in 1.8.0). They connected to the CTD
+  team’s multi-user PostgreSQL database on the CalCOFI server, which is
+  being retired: the CTD team does not need it, and it never held an
+  accepted flag. Everything the package reads comes from the public
+  releases through
+  [`cc_get_db()`](https://calcofi.io/calcofi4r/reference/cc_get_db.md)
+  (DuckDB over Parquet, no account needed). The deprecated
+  [`cc_db_connect()`](https://calcofi.io/calcofi4r/reference/cc_db_connect.md)
+  now points only to
+  [`cc_get_db()`](https://calcofi.io/calcofi4r/reference/cc_get_db.md).
+  `processx` is no longer a suggested dependency. Nothing else changes.
+
 ## calcofi4r 1.35.1
 
 - **Loads against highcharter 12.6.0.** highcharter 12.6.0 (CRAN,
@@ -863,12 +878,8 @@ questionable, 4 = bad, 9 = missing).
 
 ### PostgreSQL helpers for the multi-user CTD QA/QC database
 
-New:
-[`cc_pg_connect()`](https://calcofi.io/calcofi4r/reference/cc_pg_connect.md),
-[`cc_pg_tunnel()`](https://calcofi.io/calcofi4r/reference/cc_pg_tunnel.md)
-/
-[`cc_pg_tunnel_close()`](https://calcofi.io/calcofi4r/reference/cc_pg_tunnel.md),
-[`cc_pg_attach()`](https://calcofi.io/calcofi4r/reference/cc_pg_attach.md).
+New: `cc_pg_connect()`, `cc_pg_tunnel()` / `cc_pg_tunnel_close()`,
+`cc_pg_attach()`.
 
 The public releases are Parquet and
 [`cc_get_db()`](https://calcofi.io/calcofi4r/reference/cc_get_db.md)
@@ -877,29 +888,27 @@ different: a multi-user PostgreSQL (`calcofi`) on the CalCOFI server,
 reachable only through an SSH tunnel. These three helpers make that a
 one-liner without putting a password in anyone’s script:
 
-- [`cc_pg_connect()`](https://calcofi.io/calcofi4r/reference/cc_pg_connect.md)
-  — `RPostgres` connection with every default resolved: host is
-  `postgis` on the server (RStudio Server, Shiny) and `localhost`
-  elsewhere (the tunnel), the role name is read from the `~/.pgpass`
-  line you copied from the server, and the password is left to libpq,
-  which reads the same file. `PGHOST`/`PGPORT`/`PGUSER` override.
-- [`cc_pg_tunnel()`](https://calcofi.io/calcofi4r/reference/cc_pg_tunnel.md)
-  — starts `ssh -N -L 5432:localhost:5432 calcofi` via `processx` using
-  your `~/.ssh/config` alias, waits for the port, and is reused while
-  alive; `cc_pg_connect(tunnel = TRUE)` calls it. Refuses to stomp on a
-  port that is already open and says to use 15432 instead.
-- [`cc_pg_attach()`](https://calcofi.io/calcofi4r/reference/cc_pg_attach.md)
-  — `INSTALL postgres; ATTACH … (TYPE postgres)` inside a DuckDB
-  connection (e.g. from
+- `cc_pg_connect()` — `RPostgres` connection with every default
+  resolved: host is `postgis` on the server (RStudio Server, Shiny) and
+  `localhost` elsewhere (the tunnel), the role name is read from the
+  `~/.pgpass` line you copied from the server, and the password is left
+  to libpq, which reads the same file. `PGHOST`/`PGPORT`/`PGUSER`
+  override.
+- `cc_pg_tunnel()` — starts `ssh -N -L 5432:localhost:5432 calcofi` via
+  `processx` using your `~/.ssh/config` alias, waits for the port, and
+  is reused while alive; `cc_pg_connect(tunnel = TRUE)` calls it.
+  Refuses to stomp on a port that is already open and says to use 15432
+  instead.
+- `cc_pg_attach()` — `INSTALL postgres; ATTACH … (TYPE postgres)` inside
+  a DuckDB connection (e.g. from
   [`cc_get_db()`](https://calcofi.io/calcofi4r/reference/cc_get_db.md)),
   so one query joins release tables with `pg.ctd.*` / `pg.work.*`;
   `read_only = FALSE` allows bulk writes from Parquet into PostgreSQL.
 
 [`cc_db_connect()`](https://calcofi.io/calcofi4r/reference/cc_db_connect.md)
-stays deprecated and now points at
-[`cc_pg_connect()`](https://calcofi.io/calcofi4r/reference/cc_pg_connect.md)
-(it hard-coded `gis`/`admin`/`~/.calcofi_db_pass.txt`). Account, tunnel
-and `.pgpass` instructions for Mac and Windows live at
+stays deprecated and now points at `cc_pg_connect()` (it hard-coded
+`gis`/`admin`/`~/.calcofi_db_pass.txt`). Account, tunnel and `.pgpass`
+instructions for Mac and Windows live at
 <https://calcofi.io/docs/server-access.html>.
 
 ## calcofi4r 1.7.0

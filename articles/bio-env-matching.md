@@ -296,14 +296,14 @@ data. That is the package’s reproducibility contract:
 meta <- attr(d, "query_meta")
 str(meta)
 #> List of 6
-#>  $ package_version: chr "1.35.1"
+#>  $ package_version: chr "1.36.0"
 #>  $ release_version: chr "v2026.12.19"
 #>  $ params         :List of 3
 #>   ..$ max_dist_km: num 5
 #>   ..$ max_time_hr: num 72
 #>   ..$ join_method: chr "nearest_time"
 #>  $ source_urls    : chr [1:107] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/618d9e6c9462b22b666e04ca/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/81f11165966cca572"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/04cb370a62dd"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep2/c100911ff9b3"| __truncated__ ...
-#>  $ generated_at   : chr "2026-12-19 23:26:13 UTC"
+#>  $ generated_at   : chr "2026-12-20 01:47:01 UTC"
 #>  $ n_rows         : int 310
 ```
 

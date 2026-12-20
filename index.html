@@ -68,7 +68,7 @@
 
     <a class="navbar-brand me-2" href="index.html">calcofi4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.35.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.36.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,8 +117,8 @@
 <img src="logo.svg" class="logo" alt=""><h1 id="calcofi4r-">calcofi4r <a class="anchor" aria-label="anchor" href="#calcofi4r-"></a>
 </h1>
 </div>
-<p>R package for accessing and visualizing CalCOFI data: the public, versioned database releases (DuckDB over Parquet on Google Cloud Storage, no account needed) and the CTD team’s PostgreSQL working database (account required). The Python sibling is <a href="https://calcofi.io/calcofi4py/" class="external-link">calcofi4py</a> — same verbs, same defaults.</p>
-<p><strong>These examples are tests.</strong> <code>tests/testthat/test-readme.R</code> knits this file against the promoted release, and the CalCOFI database release pipeline (<a href="https://github.com/CalCOFI/workflows/blob/main/test_release.qmd" class="external-link"><code>test_release.qmd</code></a>) knits it against every new release <em>before</em> promoting it — so a column the release renames fails the release, not you. The outputs below are from the release named in <a href="#versions">Versions</a>, with calcofi4r 1.35.0.</p>
+<p>R package for accessing and visualizing CalCOFI data: the public, versioned database releases (DuckDB over Parquet on Google Cloud Storage, no account needed). The Python sibling is <a href="https://calcofi.io/calcofi4py/" class="external-link">calcofi4py</a> — same verbs, same defaults.</p>
+<p><strong>These examples are tests.</strong> <code>tests/testthat/test-readme.R</code> knits this file against the promoted release, and the CalCOFI database release pipeline (<a href="https://github.com/CalCOFI/workflows/blob/main/test_release.qmd" class="external-link"><code>test_release.qmd</code></a>) knits it against every new release <em>before</em> promoting it — so a column the release renames fails the release, not you. The outputs below are from the release named in <a href="#versions">Versions</a>, with calcofi4r 1.36.0.</p>
 <div class="section level2">
 <h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
 </h2>
@@ -150,9 +150,9 @@
 <span><span class="co">#&gt;  [5] "fish"               "grid"               "grid_crosswalk"     "ichthyo_net"       </span></span>
 <span><span class="co">#&gt;  [9] "isopycnal"          "lookup"             "measurement_type"   "obs"               </span></span>
 <span><span class="co">#&gt; [13] "obs_attribute"      "obs_bio"            "obs_bottle_full"    "obs_env"           </span></span>
-<span><span class="co">#&gt; [17] "region"             "sample"             "sample_measurement" "sample_spatial"    </span></span>
-<span><span class="co">#&gt; [21] "ship"               "spatial"            "spatial_attribute"  "taxon"             </span></span>
-<span><span class="co">#&gt; [25] "taxon_group"</span></span>
+<span><span class="co">#&gt; [17] "obs_mets_full"      "region"             "sample"             "sample_measurement"</span></span>
+<span><span class="co">#&gt; [21] "sample_spatial"     "ship"               "spatial"            "spatial_attribute" </span></span>
+<span><span class="co">#&gt; [25] "taxon"              "taxon_group"</span></span>
 <span></span>
 <span><span class="co"># CTD casts per year: sample is one row per sampling event; datetime is UTC</span></span>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html" class="external-link">dbGetQuery</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"</span></span>
@@ -338,7 +338,7 @@
 <span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
 <span><span class="co">#&gt;   version     release_date tables total_rows doi                     is_latest</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;         &lt;int&gt;      &lt;int&gt; &lt;chr&gt;                   &lt;lgl&gt;    </span></span>
-<span><span class="co">#&gt; 1 v2026.12.09 2026-12-09       28  387683172 &lt;NA&gt;                    TRUE     </span></span>
+<span><span class="co">#&gt; 1 v2026.12.09 2026-12-09       28  387683172 10.5281/zenodo.25029690 TRUE     </span></span>
 <span><span class="co">#&gt; 2 v2026.12.08 2026-12-08       27  386340965 10.5281/zenodo.24983041 FALSE    </span></span>
 <span><span class="co">#&gt; 3 v2026.11.26 2026-11-26       27  386215174 10.5281/zenodo.24562907 FALSE</span></span>
 <span></span>
@@ -369,7 +369,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">cites</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 21</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">cites</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, sep <span class="op">=</span> <span class="st">"\n\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.09</span></span>
+<span><span class="co">#&gt; CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://doi.org/10.5281/zenodo.25029690</span></span>
 <span><span class="co">#&gt; Page: https://calcofi.io/datasets/release/</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Patin N, ODonnell G (2026). CalCOFI October 2022 Vertebrate eDNA. Version 1.0. Occurrence dataset. https://ipt-obis.gbif.us/resource?r=calcofi_october2022_edna&amp;v=1.0 https://doi.org/10.15468/n52j6r</span></span>
@@ -380,11 +380,6 @@
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Page: https://calcofi.io/datasets/calcofi_2022-edna/</span></span></code></pre></div>
 </div>
-</div>
-<div class="section level2">
-<h2 id="the-ctd-teams-postgresql-working-database-account-required">The CTD team’s PostgreSQL working database (account required)<a class="anchor" aria-label="anchor" href="#the-ctd-teams-postgresql-working-database-account-required"></a>
-</h2>
-<p>Private, multi-user, reached over SSH — see <a href="https://calcofi.io/docs/server-access.html" class="external-link">Server Access</a> for the account, the <code>~/.ssh/config</code> alias <code>calcofi</code>, and the <code>~/.pgpass</code> file (your password lives there and in no script, ever). <code>cc_pg_connect(tunnel = TRUE)</code> opens the tunnel for you; <code>cc_pg_attach(con)</code> ATTACHes PostgreSQL to a <code><a href="reference/cc_get_db.html">cc_get_db()</a></code> DuckDB connection as the catalog <code>pg</code>, so one query can join the public release to the team’s working state. See <code><a href="reference/cc_pg_connect.html">?cc_pg_connect</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="package-data">Package data<a class="anchor" aria-label="anchor" href="#package-data"></a>
