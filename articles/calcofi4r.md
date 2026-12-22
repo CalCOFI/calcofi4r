@@ -28,14 +28,14 @@ q <- dbExecute(con, "INSTALL spatial; LOAD spatial;")
 # list available tables
 dbListTables(con)
 #>  [1] "climatology"        "cruise"             "dataset"           
-#>  [4] "dataset_taxon"      "fish"               "grid"              
-#>  [7] "grid_crosswalk"     "ichthyo_net"        "isopycnal"         
-#> [10] "lookup"             "measurement_type"   "obs"               
-#> [13] "obs_attribute"      "obs_bio"            "obs_env"           
-#> [16] "region"             "sample"             "sample_measurement"
-#> [19] "sample_spatial"     "sample_track"       "ship"              
-#> [22] "spatial"            "spatial_attribute"  "taxon"             
-#> [25] "taxon_group"
+#>  [4] "dataset_taxon"      "edna_library"       "fish"              
+#>  [7] "grid"               "grid_crosswalk"     "ichthyo_net"       
+#> [10] "isopycnal"          "lookup"             "measurement_type"  
+#> [13] "obs"                "obs_attribute"      "obs_bio"           
+#> [16] "obs_env"            "region"             "sample"            
+#> [19] "sample_measurement" "sample_spatial"     "sample_track"      
+#> [22] "ship"               "spatial"            "spatial_attribute" 
+#> [25] "taxon"              "taxon_group"
 ```
 
 ## Convenience Functions
@@ -46,33 +46,33 @@ The package provides convenience functions for common operations:
 
 # list available versions
 cc_list_versions()
-#> # A tibble: 53 × 9
+#> # A tibble: 54 × 9
 #>    version     release_date tables total_rows size_mb consolidated doi          
 #>    <chr>       <chr>         <int>      <int>   <dbl> <lgl>        <chr>        
-#>  1 v2026.12.19 2026-12-19       29  396280191   2866. FALSE        NA           
-#>  2 v2026.12.09 2026-12-09       28  387683172   2815. FALSE        10.5281/zeno…
-#>  3 v2026.12.08 2026-12-08       27  386340965   2823. FALSE        10.5281/zeno…
-#>  4 v2026.11.26 2026-11-26       27  386215174   2823. FALSE        10.5281/zeno…
-#>  5 v2026.11.25 2026-11-25       27  386215174   2758. FALSE        10.5281/zeno…
-#>  6 v2026.11.18 2026-11-18       27  386178025   2758. FALSE        10.5281/zeno…
-#>  7 v2026.11.14 2026-11-14       27  385623162   2755. FALSE        10.5281/zeno…
-#>  8 v2026.11.12 2026-11-12       26  386813199   2756. FALSE        10.5281/zeno…
-#>  9 v2026.11.09 2026-11-09       26  386813199   2951. FALSE        10.5281/zeno…
-#> 10 v2026.11.05 2026-11-05       26  385903651   2767  FALSE        10.5281/zeno…
-#> # ℹ 43 more rows
+#>  1 v2026.12.22 2026-12-22       30  396428876   2868. FALSE        NA           
+#>  2 v2026.12.19 2026-12-19       29  396280191   2866. FALSE        10.5281/zeno…
+#>  3 v2026.12.09 2026-12-09       28  387683172   2815. FALSE        10.5281/zeno…
+#>  4 v2026.12.08 2026-12-08       27  386340965   2823. FALSE        10.5281/zeno…
+#>  5 v2026.11.26 2026-11-26       27  386215174   2823. FALSE        10.5281/zeno…
+#>  6 v2026.11.25 2026-11-25       27  386215174   2758. FALSE        10.5281/zeno…
+#>  7 v2026.11.18 2026-11-18       27  386178025   2758. FALSE        10.5281/zeno…
+#>  8 v2026.11.14 2026-11-14       27  385623162   2755. FALSE        10.5281/zeno…
+#>  9 v2026.11.12 2026-11-12       26  386813199   2756. FALSE        10.5281/zeno…
+#> 10 v2026.11.09 2026-11-09       26  386813199   2951. FALSE        10.5281/zeno…
+#> # ℹ 44 more rows
 #> # ℹ 2 more variables: retired <df[,3]>, is_latest <lgl>
 
 # list tables (con = reuses the connection opened above)
 cc_list_tables(con = con)
 #>  [1] "climatology"        "cruise"             "dataset"           
-#>  [4] "dataset_taxon"      "fish"               "grid"              
-#>  [7] "grid_crosswalk"     "ichthyo_net"        "isopycnal"         
-#> [10] "lookup"             "measurement_type"   "obs"               
-#> [13] "obs_attribute"      "obs_bio"            "obs_env"           
-#> [16] "region"             "sample"             "sample_measurement"
-#> [19] "sample_spatial"     "sample_track"       "ship"              
-#> [22] "spatial"            "spatial_attribute"  "taxon"             
-#> [25] "taxon_group"
+#>  [4] "dataset_taxon"      "edna_library"       "fish"              
+#>  [7] "grid"               "grid_crosswalk"     "ichthyo_net"       
+#> [10] "isopycnal"          "lookup"             "measurement_type"  
+#> [13] "obs"                "obs_attribute"      "obs_bio"           
+#> [16] "obs_env"            "region"             "sample"            
+#> [19] "sample_measurement" "sample_spatial"     "sample_track"      
+#> [22] "ship"               "spatial"            "spatial_attribute" 
+#> [25] "taxon"              "taxon_group"
 
 # describe a table
 cc_describe_table("obs", con = con)
@@ -193,20 +193,20 @@ tibble(
     dbGetQuery(con, sprintf("SELECT COUNT(*) as n FROM %s", t))$n
   })) |>
   arrange(desc(rows))
-#> # A tibble: 25 × 2
+#> # A tibble: 26 × 2
 #>    table                  rows
 #>    <chr>                 <dbl>
-#>  1 obs                33130120
-#>  2 obs_env            29910930
-#>  3 obs_bio             3219190
-#>  4 sample_spatial      2287399
+#>  1 obs                33137196
+#>  2 obs_env            29913926
+#>  3 obs_bio             3223270
+#>  4 sample_spatial      2308890
 #>  5 climatology         1922529
-#>  6 sample_measurement  1815554
-#>  7 sample              1465047
-#>  8 isopycnal            713637
-#>  9 obs_attribute        574756
+#>  6 sample_measurement  1817934
+#>  7 sample              1473893
+#>  8 isopycnal            713747
+#>  9 obs_attribute        620319
 #> 10 ichthyo_net           76777
-#> # ℹ 15 more rows
+#> # ℹ 16 more rows
 ```
 
 ## Query Environmental Data

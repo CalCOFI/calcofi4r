@@ -60,7 +60,7 @@ d <- cc_match_ichthyo_by_name(
   version         = REL)
 
 REL
-#> [1] "v2026.12.19"
+#> [1] "v2026.12.22"
 dim(d)
 #> [1] 310  19
 ```
@@ -297,18 +297,18 @@ meta <- attr(d, "query_meta")
 str(meta)
 #> List of 6
 #>  $ package_version: chr "1.36.0"
-#>  $ release_version: chr "v2026.12.19"
+#>  $ release_version: chr "v2026.12.22"
 #>  $ params         :List of 3
 #>   ..$ max_dist_km: num 5
 #>   ..$ max_time_hr: num 72
 #>   ..$ join_method: chr "nearest_time"
-#>  $ source_urls    : chr [1:107] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/618d9e6c9462b22b666e04ca/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/81f11165966cca572"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/04cb370a62dd"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep2/c100911ff9b3"| __truncated__ ...
-#>  $ generated_at   : chr "2026-12-20 01:47:01 UTC"
+#>  $ source_urls    : chr [1:107] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/d7cd9eb2095e8b661e7f4c9b/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/81f11165966cca572"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/04cb370a62dd"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep2/c100911ff9b3"| __truncated__ ...
+#>  $ generated_at   : chr "2026-12-22 20:56:54 UTC"
 #>  $ n_rows         : int 310
 ```
 
 `meta$release_version` pins which release the result came from
-(v2026.12.19 here). `meta$source_urls` is the full list of public GCS
+(v2026.12.22 here). `meta$source_urls` is the full list of public GCS
 parquet files the query reads. And `attr(d, "sql")` is the literal query
 — no `dplyr` translation, no hidden state, ~90 lines of plain DuckDB
 SQL:
