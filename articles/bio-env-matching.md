@@ -303,7 +303,7 @@ str(meta)
 #>   ..$ max_time_hr: num 72
 #>   ..$ join_method: chr "nearest_time"
 #>  $ source_urls    : chr [1:107] "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_bio/d7cd9eb2095e8b661e7f4c9b/obs_bio.parquet" "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=air_temp_c/81f11165966cca572"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep1/04cb370a62dd"| __truncated__ "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs_env/measurement_type=alkalinity_rep2/c100911ff9b3"| __truncated__ ...
-#>  $ generated_at   : chr "2026-12-22 20:56:54 UTC"
+#>  $ generated_at   : chr "2026-12-22 22:15:17 UTC"
 #>  $ n_rows         : int 310
 ```
 
